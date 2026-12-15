@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03迴圈音量速度04播放旋律積木</title>
+  <!-- 唯一離線儲存狀態區塊（匯出時寫入安全 Unicode 跳脫 JSON） -->
+  <script id="saved-state" type="application/json">{"theme":"cyber","passwordHash":"MjIwNTg4NjY=","quizSettings":{"show":false,"label":"📝 隨堂測驗","url":""},"drawings":{},"slides":[{"id":"s_mxo3sh61_zrzl","title":"\u003cspan style=\"font-size: clamp(22px, 2.8vw, 36px);\"\u003eMicroBit 音效積木\u0026nbsp;\u003c/span\u003e03迴圈音量速度","subtitle":"\u003cbr\u003e","layout":"video","mediaUrl":"","videoUrl":"https://drive.google.com/file/d/1JgyrcwWC3GOce587gFdg76UIdafC4LfL/preview","bullets":[],"links":[],"floatingImages":[]},{"id":"s_mxo3vfwf_katy","title":"MicroBit 音效積木 04播放旋律積木","subtitle":"\u003cbr\u003e","layout":"video","mediaUrl":"","videoUrl":"https://drive.google.com/file/d/1vx1jwOeibffFV3oEv5n2A5ZUhaPFdLVj/preview","bullets":[],"links":[],"floatingImages":[]}]}</script>
+  <style>
+    /* =========================================================
+       1. 全域重設與 10 套高對比配色主題
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-app: #f3ece1; --bg-slide: #fffdf8; --bg-card: #f8f2e7;
+      --text-main: #2f2a24; --text-muted: #6e6459; --accent: #d97706; --accent-hover: #b45309;
+      --accent-soft: rgba(217, 119, 6, 0.14); --border: #e2d5c1;
+      --bar-bg: rgba(255, 253, 248, 0.96); --bar-text: #2f2a24;
+      --cloze-bg: #fde68a; --cloze-border: #d97706; --cloze-text: #92400e;
+      --input-bg: #ffffff; --input-text: #2f2a24;
+      --shadow: 0 16px 40px rgba(47, 42, 36, 0.14);
+      --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    }
+
+    body[data-theme="cream"] {
+      --bg-app: #f3ece1; --bg-slide: #fffdf8; --bg-card: #f8f2e7;
+      --text-main: #2f2a24; --text-muted: #6e6459; --accent: #d97706; --accent-hover: #b45309;
+      --accent-soft: rgba(217, 119, 6, 0.14); --border: #e2d5c1;
+      --bar-bg: rgba(255, 253, 248, 0.96); --bar-text: #2f2a24;
+      --cloze-bg: #fde68a; --cloze-border: #d97706; --cloze-text: #92400e;
+      --input-bg: #ffffff; --input-text: #2f2a24;
+    }
+    body[data-theme="chalkboard"] {
+      --bg-app: #14221c; --bg-slide: #1f3a30; --bg-card: #28493c;
+      --text-main: #f4f8f6; --text-muted: #bdd4c9; --accent: #fbbf24; --accent-hover: #f59e0b;
+      --accent-soft: rgba(251, 191, 36, 0.18); --border: #3a6353;
+      --bar-bg: rgba(20, 34, 28, 0.96); --bar-text: #f4f8f6;
+      --cloze-bg: #36594b; --cloze-border: #fbbf24; --cloze-text: #fef08a;
+      --input-bg: #234035; --input-text: #f4f8f6;
+    }
+    body[data-theme="ocean"] {
+      --bg-app: #e0f2fe; --bg-slide: #ffffff; --bg-card: #f0f9ff;
+      --text-main: #0f172a; --text-muted: #475569; --accent: #0284c7; --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.14); --border: #bae6fd;
+      --bar-bg: rgba(255, 255, 255, 0.96); --bar-text: #0f172a;
+      --cloze-bg: #bae6fd; --cloze-border: #0284c7; --cloze-text: #075985;
+      --input-bg: #ffffff; --input-text: #0f172a;
+    }
+    body[data-theme="sunset"] {
+      --bg-app: #ffedd5; --bg-slide: #fffaf5; --bg-card: #fff1e0;
+      --text-main: #431407; --text-muted: #9a3412; --accent: #ea580c; --accent-hover: #c2410c;
+      --accent-soft: rgba(234, 88, 12, 0.14); --border: #fed7aa;
+      --bar-bg: rgba(255, 250, 245, 0.96); --bar-text: #431407;
+      --cloze-bg: #fed7aa; --cloze-border: #ea580c; --cloze-text: #9a3412;
+      --input-bg: #ffffff; --input-text: #431407;
+    }
+    body[data-theme="morandi"] {
+      --bg-app: #ebe6ef; --bg-slide: #faf8fc; --bg-card: #f2edf7;
+      --text-main: #32293a; --text-muted: #6c5e78; --accent: #7c5c99; --accent-hover: #644780;
+      --accent-soft: rgba(124, 92, 153, 0.15); --border: #d8cee3;
+      --bar-bg: rgba(250, 248, 252, 0.96); --bar-text: #32293a;
+      --cloze-bg: #e2d4f0; --cloze-border: #7c5c99; --cloze-text: #4c3366;
+      --input-bg: #ffffff; --input-text: #32293a;
+    }
+    body[data-theme="dark"] {
+      --bg-app: #0f1115; --bg-slide: #181c24; --bg-card: #222834;
+      --text-main: #f1f5f9; --text-muted: #94a3b8; --accent: #38bdf8; --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.18); --border: #334155;
+      --bar-bg: rgba(24, 28, 36, 0.97); --bar-text: #f1f5f9;
+      --cloze-bg: #1e293b; --cloze-border: #38bdf8; --cloze-text: #7dd3fc;
+      --input-bg: #1f2531; --input-text: #f1f5f9;
+    }
+    body[data-theme="matcha"] {
+      --bg-app: #e7f0e4; --bg-slide: #fbfdf9; --bg-card: #f0f6ed;
+      --text-main: #233322; --text-muted: #526950; --accent: #4d7c0f; --accent-hover: #3f6212;
+      --accent-soft: rgba(77, 124, 15, 0.14); --border: #cfe0c8;
+      --bar-bg: rgba(251, 253, 249, 0.96); --bar-text: #233322;
+      --cloze-bg: #d9f99d; --cloze-border: #4d7c0f; --cloze-text: #365314;
+      --input-bg: #ffffff; --input-text: #233322;
+    }
+    body[data-theme="sakura"] {
+      --bg-app: #fce7f3; --bg-slide: #fffafc; --bg-card: #fdf2f8;
+      --text-main: #4a1d32; --text-muted: #8b4c69; --accent: #db2777; --accent-hover: #be185d;
+      --accent-soft: rgba(219, 39, 119, 0.14); --border: #fbcfe8;
+      --bar-bg: rgba(255, 250, 252, 0.96); --bar-text: #4a1d32;
+      --cloze-bg: #fbcfe8; --cloze-border: #db2777; --cloze-text: #831843;
+      --input-bg: #ffffff; --input-text: #4a1d32;
+    }
+    body[data-theme="notebook"] {
+      --bg-app: #d8c3a5; --bg-slide: #efe3cf; --bg-card: #e5d5bc;
+      --text-main: #3b2a1e; --text-muted: #6e523d; --accent: #8c4a27; --accent-hover: #6e371a;
+      --accent-soft: rgba(140, 74, 39, 0.15); --border: #c5ad8c;
+      --bar-bg: rgba(239, 227, 207, 0.96); --bar-text: #3b2a1e;
+      --cloze-bg: #dcc49e; --cloze-border: #8c4a27; --cloze-text: #5c2e14;
+      --input-bg: #f6ede0; --input-text: #3b2a1e;
+    }
+    body[data-theme="cyber"] {
+      --bg-app: #070b19; --bg-slide: #0e162e; --bg-card: #162244;
+      --text-main: #e2e8f0; --text-muted: #93c5fd; --accent: #6366f1; --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.22); --border: #2a3f75;
+      --bar-bg: rgba(14, 22, 46, 0.97); --bar-text: #e2e8f0;
+      --cloze-bg: #1e2b58; --cloze-border: #818cf8; --cloze-text: #c7d2fe;
+      --input-bg: #162244; --input-text: #e2e8f0;
+    }
+
+    select, option { background-color: var(--input-bg); color: var(--input-text); }
+
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: var(--font); background: var(--bg-app); color: var(--text-main);
+      user-select: none; -webkit-font-smoothing: antialiased;
+    }
+
+    #app { display: flex; flex-direction: column; width: 100%; height: 100%; }
+
+    /* =========================================================
+       2. 頂部主標題列與教師編輯工具列
+       ========================================================= */
+    #top-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 16px; background: var(--bar-bg); color: var(--bar-text);
+      border-bottom: 1px solid var(--border); z-index: 800; flex-wrap: wrap; flex-shrink: 0;
+    }
+    .header-left, .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .app-title { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; }
+    .mode-badge {
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    body.edit-mode .mode-badge {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+    }
+    .top-page-pill {
+      font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main);
+    }
+    #present-cloze-bar { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    body.edit-mode #present-cloze-bar { display: none; }
+    .cloze-status {
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+
+    #teacher-toolbar {
+      display: none; flex-direction: column; gap: 6px; padding: 8px 16px;
+      background: var(--bar-bg); color: var(--bar-text);
+      border-bottom: 1px solid var(--border); z-index: 790; flex-shrink: 0;
+    }
+    body.edit-mode #teacher-toolbar { display: flex; }
+
+    .t-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .t-group {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding-right: 7px; margin-right: 3px; border-right: 1px solid var(--border);
+    }
+    .t-group:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+
+    /* 通用按鈕與表單元件 */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 5px 9px; font-size: 12.5px; font-weight: 600; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main);
+      cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.14s;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .btn:active { transform: scale(0.97); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .btn.danger { color: #dc2626; border-color: rgba(220, 38, 38, 0.35); }
+    .btn.danger:hover { background: rgba(220, 38, 38, 0.12); }
+    .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .sel {
+      padding: 4px 8px; font-size: 12.5px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--input-bg); color: var(--input-text);
+      font-family: inherit; cursor: pointer;
+    }
+    .swatch {
+      width: 19px; height: 19px; border-radius: 50%; border: 2px solid var(--border);
+      cursor: pointer; padding: 0; transition: transform 0.12s;
+    }
+    .swatch:hover { transform: scale(1.18); }
+
+    /* =========================================================
+       3. 主簡報舞台容器、懸浮屬性編輯列與 16:9 舞台
+       ========================================================= */
+    #stage-container {
+      flex: 1; min-height: 0; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px 20px 72px; overflow: hidden;
+    }
+    body.bar-collapsed #stage-container { padding-bottom: 18px; }
+
+    /* 懸浮停靠屬性編輯列（絕對定位，絕不擠壓舞台版面） */
+    #floating-prop-bar {
+      display: none; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      z-index: 48; max-width: calc(100% - 24px);
+      flex-direction: column; gap: 6px;
+      padding: 7px 14px; background: var(--bar-bg); color: var(--text-main);
+      border: 2px solid var(--accent); border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    #floating-prop-bar.dock-bottom { top: auto; bottom: 74px; }
+    body.bar-collapsed #floating-prop-bar.dock-bottom { bottom: 16px; }
+    body.edit-mode #floating-prop-bar.visible { display: flex; }
+
+    .fc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .fc-sep { width: 1px; height: 18px; background: var(--border); margin: 0 3px; }
+    .fc-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+    .fc-tag {
+      font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);
+    }
+    .fc-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      padding: 4px 8px; font-size: 12px; font-weight: 600; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--bg-slide); color: var(--text-main);
+      cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.12s;
+    }
+    .fc-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .fc-btn.active-link { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .fc-btn.danger { color: #dc2626; border-color: rgba(220, 38, 38, 0.35); }
+    .fc-btn.danger:hover { background: rgba(220, 38, 38, 0.12); }
+    .fc-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .fc-color { width: 24px; height: 22px; border: 1px solid var(--border); border-radius: 5px; padding: 1px; background: transparent; cursor: pointer; }
+    .fc-sel { padding: 3px 6px; font-size: 11.5px; font-weight: 600; border-radius: 6px; border: 1px solid var(--border); background: var(--input-bg); color: var(--input-text); cursor: pointer; }
+    .fc-size-info {
+      font-size: 11.5px; font-weight: 700; color: var(--text-muted);
+      padding: 2px 7px; border-radius: 6px; background: var(--bg-slide); border: 1px solid var(--border);
+    }
+
+    /* 16:9 簡報舞台 */
+    #stage-wrapper {
+      position: relative; width: 960px; height: 540px; flex-shrink: 0;
+      --stage-scale: 0.8571;
+      background: var(--bg-slide); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+    }
+
+    .floating-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    #floating-layer-below { z-index: 5; }
+    #floating-layer-above { z-index: 15; }
+
+    #slide-viewport {
+      position: relative; z-index: 10; width: 100%; height: 100%;
+      display: flex; flex-direction: column; padding: 32px 44px 28px;
+      overflow-y: auto; overflow-x: hidden;
+    }
+    body.pass-through #slide-viewport { pointer-events: none; }
+    #stage-wrapper.full-img #slide-viewport { padding: 0; overflow: hidden; }
+
+    .s-header {
+      margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid var(--accent-soft);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+    }
+    .s-title { font-size: clamp(22px, 2.8vw, 36px); font-weight: 800; line-height: 1.3; outline: none; }
+    .s-sub { font-size: clamp(14px, 1.3vw, 17px); color: var(--text-muted); margin-top: 5px; outline: none; }
+    .s-badge {
+      font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft);
+      padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .s-body { flex: 1; display: flex; gap: 24px; min-height: 0; }
+    .s-body.split { flex-direction: row; align-items: flex-start; }
+    .s-text-col { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .s-media-col {
+      flex: 0 0 42%; display: flex; align-items: center; justify-content: center;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .s-media-col img { width: 100%; height: 100%; max-height: 430px; object-fit: contain; display: block; }
+    .full-img-box { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .full-img-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    /* 獨立滿版影片投影片 */
+    .s-video-wrap {
+      flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center;
+      background: #0f172a; border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      position: relative;
+    }
+    .s-video-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    .bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .bullet-li {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 13px 16px; font-size: clamp(15px, 1.7vw, 21px); line-height: 1.65;
+    }
+    .bullet-dot {
+      flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); margin-top: 12px;
+    }
+    .bullet-txt { flex: 1; outline: none; user-select: text; word-break: break-word; }
+    .bullet-del {
+      display: none; background: transparent; border: none; color: #dc2626;
+      cursor: pointer; font-size: 15px; padding: 2px 6px; border-radius: 6px;
+    }
+    .bullet-del:hover { background: rgba(220, 38, 38, 0.12); }
+    body.edit-mode .bullet-del { display: inline-flex; }
+    body.edit-mode [contenteditable="true"]:focus { box-shadow: 0 0 0 2px var(--accent); border-radius: 6px; }
+
+    /* 互動挖空膠囊 */
+    .cloze-pill {
+      display: inline-block; padding: 1px 10px; margin: 0 3px; border-radius: 8px;
+      background: var(--cloze-bg); border: 2px dashed var(--cloze-border);
+      color: transparent; cursor: pointer; position: relative; font-weight: 700;
+      user-select: none; transition: all 0.18s;
+    }
+    .cloze-pill::after {
+      content: "點擊顯示"; position: absolute; inset: 0; display: flex;
+      align-items: center; justify-content: center; font-size: 0.72em; color: var(--cloze-text);
+    }
+    .cloze-pill.revealed { color: var(--cloze-text); border-style: solid; background: var(--accent-soft); }
+    .cloze-pill.revealed::after { display: none; }
+
+    /* 外部連結按鈕 */
+    .links-row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .links-row.full-img-links {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 25; max-width: 92%; margin-top: 0; justify-content: center;
+      pointer-events: auto;
+    }
+    .link-chip-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .link-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px;
+      background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); transition: transform 0.14s, background 0.14s;
+    }
+    .link-chip:hover { background: var(--accent-hover); transform: translateY(-2px); }
+    .link-del-btn {
+      display: none; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.85);
+      background: #dc2626; color: #fff; font-size: 12px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.28);
+    }
+    body.edit-mode .link-del-btn { display: inline-flex; }
+
+    /* =========================================================
+       4. 浮動物件（圖片 + 文字方塊）與最高層級選取框 (z-index: 18)
+       ========================================================= */
+    .f-item { position: absolute; pointer-events: auto; user-select: none; touch-action: none; }
+    .f-item.type-image img { width: 100%; height: auto; display: block; border-radius: 8px; pointer-events: none; }
+    .f-item.type-text {
+      font-size: calc(var(--ft-size, 28) * 1px * var(--stage-scale, 1));
+      padding: calc(6px * var(--stage-scale, 1)) calc(10px * var(--stage-scale, 1));
+      border-width: calc(var(--ft-bw, 0) * 1px * var(--stage-scale, 1));
+      border-radius: calc(8px * var(--stage-scale, 1));
+      line-height: 1.35; box-sizing: border-box; overflow: hidden;
+      word-break: break-word; overflow-wrap: anywhere; white-space: pre-wrap;
+    }
+    .f-item.type-text .f-text-inner { outline: none; min-height: 1.2em; min-width: 40px; }
+    .f-item.type-video {
+      background: #0f172a; border-radius: 10px; overflow: hidden;
+      border: 2px solid var(--border); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .f-item.type-video iframe { width: 100%; height: 100%; border: none; display: block; }
+    body.edit-mode .f-item.type-video iframe { pointer-events: none; }
+    body.present-mode .f-item.type-video iframe { pointer-events: auto; }
+    .f-video-mask {
+      display: none; position: absolute; inset: 0;
+      background: rgba(15, 23, 42, 0.45); color: #fff;
+      align-items: center; justify-content: center; text-align: center; padding: 10px;
+      font-size: 13px; font-weight: 700; pointer-events: none;
+    }
+    .f-video-mask span {
+      background: rgba(15, 23, 42, 0.85); padding: 6px 12px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    body.edit-mode .f-item.type-video .f-video-mask { display: flex; }
+    body.edit-mode .f-item { cursor: move; }
+    body.edit-mode .f-item.editing { cursor: text; user-select: text; }
+    body.present-mode .f-item.has-link {
+      pointer-events: auto; cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    body.present-mode .f-item.has-link:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 3px var(--accent-soft), 0 8px 22px rgba(0, 0, 0, 0.22);
+    }
+    .f-link-badge {
+      display: none; position: absolute; top: -10px; right: -10px;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--accent); color: #fff; border: 2px solid #fff;
+      font-size: 12px; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28); pointer-events: none; z-index: 5;
+    }
+    body.edit-mode .f-item.has-link .f-link-badge { display: inline-flex; }
+
+    #floating-selection-overlay {
+      position: absolute; z-index: 18; pointer-events: none; display: none;
+      border: 2px dashed var(--accent); border-radius: 8px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+    }
+    #floating-selection-overlay.visible { display: block; }
+    .f-handle {
+      position: absolute; pointer-events: auto;
+      background: #ffffff; border: 2px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28); z-index: 2;
+    }
+    .f-handle.handle-e { right: -6px; top: 50%; transform: translateY(-50%); width: 10px; height: 24px; border-radius: 5px; cursor: ew-resize; }
+    .f-handle.handle-w { left: -6px; top: 50%; transform: translateY(-50%); width: 10px; height: 24px; border-radius: 5px; cursor: ew-resize; }
+    .f-handle.handle-s { bottom: -6px; left: 50%; transform: translateX(-50%); width: 24px; height: 10px; border-radius: 5px; cursor: ns-resize; }
+    .f-handle.handle-se { right: -7px; bottom: -7px; width: 14px; height: 14px; border-radius: 50%; cursor: nwse-resize; }
+    #floating-selection-overlay.is-image .handle-e,
+    #floating-selection-overlay.is-image .handle-w,
+    #floating-selection-overlay.is-image .handle-s,
+    #floating-selection-overlay.is-editing .f-handle { display: none; }
+
+    /* =========================================================
+       5. 雙層繪圖 Canvas、雷射筆、圖層面板與底部導覽列
+       ========================================================= */
+    .stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #highlighter-canvas { z-index: 25; opacity: 0.42; mix-blend-mode: multiply; }
+    body[data-theme="dark"] #highlighter-canvas,
+    body[data-theme="chalkboard"] #highlighter-canvas,
+    body[data-theme="cyber"] #highlighter-canvas { mix-blend-mode: screen; }
+    #pen-canvas { z-index: 26; }
+    #laser-canvas { z-index: 30; }
+
+    body.tool-draw #pen-canvas { pointer-events: auto; cursor: crosshair; }
+    body.tool-laser #laser-canvas { pointer-events: auto; cursor: none; }
+
+    #layer-panel {
+      position: fixed; top: 118px; right: 18px; width: 270px; max-height: calc(100vh - 200px);
+      background: var(--bar-bg); color: var(--bar-text); border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      z-index: 900; display: none; flex-direction: column; overflow: hidden;
+    }
+    #layer-panel.open { display: flex; }
+    .lp-head { padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13.5px; }
+    .lp-body { padding: 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .lp-item {
+      display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-card); cursor: pointer; font-size: 12.5px;
+    }
+    .lp-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .lp-thumb {
+      width: 30px; height: 30px; border-radius: 6px; object-fit: cover; background: var(--bg-slide);
+      display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; border: 1px solid var(--border);
+    }
+
+    #draw-popover {
+      position: fixed; left: 50%; bottom: 68px; transform: translateX(-50%);
+      display: none; align-items: center; gap: 8px; padding: 8px 14px;
+      background: var(--bar-bg); color: var(--bar-text); border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); z-index: 810; flex-wrap: wrap;
+    }
+    #draw-popover.open { display: flex; }
+
+    #bottom-bar {
+      position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 6px; padding: 7px 12px;
+      background: var(--bar-bg); color: var(--bar-text); border: 1px solid var(--border);
+      border-radius: 15px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      z-index: 800; max-width: calc(100vw - 20px); flex-wrap: wrap; justify-content: center;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+    body.bar-collapsed #bottom-bar { transform: translate(-50%, 140%); opacity: 0; pointer-events: none; }
+    #expand-bar-btn { position: fixed; right: 16px; bottom: 12px; z-index: 810; display: none; box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+    body.bar-collapsed #expand-bar-btn { display: inline-flex; }
+
+    .progress-wrap { width: 70px; height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); width: 10%; transition: width 0.2s; }
+    .page-num { font-size: 13px; font-weight: 700; min-width: 52px; text-align: center; }
+
+    /* =========================================================
+       6. 吸管浮標、Modal 彈窗與 Toast
+       ========================================================= */
+    body.eyedropper-on, body.eyedropper-on * { cursor: crosshair !important; }
+    #eyedropper-badge {
+      position: fixed; z-index: 2200; display: none; align-items: center; gap: 7px;
+      padding: 5px 10px; background: rgba(15, 23, 42, 0.92); color: #fff;
+      border: 1px solid rgba(255,255,255,0.28); border-radius: 999px;
+      font-size: 12px; font-weight: 700; pointer-events: none; transform: translate(15px, 15px);
+    }
+    #eyedropper-badge.visible { display: inline-flex; }
+    #eyedropper-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(2px);
+      display: none; align-items: center; justify-content: center; z-index: 1200; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-slide); color: var(--text-main); border: 1px solid var(--border);
+      border-radius: 16px; width: 100%; max-width: 540px; max-height: 86vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .modal-box.wide { max-width: 920px; }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 17px; font-weight: 800; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .modal-foot { padding: 10px 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+    .txt-in { padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--input-bg); color: var(--input-text); font-size: 14px; font-family: inherit; }
+
+    .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .ov-card { background: var(--bg-card); border: 2px solid var(--border); border-radius: 11px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
+    .ov-card:hover, .ov-card.cur { border-color: var(--accent); background: var(--accent-soft); }
+
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 10px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main);
+      cursor: pointer; font-size: 14.5px; font-family: inherit;
+    }
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.ok { background: rgba(22, 163, 74, 0.18); border-color: #16a34a; color: #15803d; font-weight: 700; }
+    .quiz-opt.no { background: rgba(220, 38, 38, 0.15); border-color: #dc2626; color: #b91c1c; }
+
+    #toast-container {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 2000; display: flex; flex-direction: column; gap: 7px; pointer-events: none;
+    }
+    .toast {
+      background: #1e293b; color: #fff; padding: 9px 16px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 600; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    @media (max-width: 768px) {
+      #stage-container { padding: 8px 8px 82px; }
+      #slide-viewport { padding: 18px 18px 20px; }
+      .s-body.split { flex-direction: column; }
+      .s-media-col { flex: none; width: 100%; }
+    }
+  </style>
+</head>
+<body class="present-mode" data-theme="cyber">
+  <div id="app">
+    <!-- ==================== 頂部標題與狀態列 ==================== -->
+    <header id="top-header">
+      <div class="header-left">
+        <span class="app-title">互動教學簡報網頁</span>
+        <span class="top-page-pill" id="top-page-num">1 / 2</span>
+        <span class="mode-badge" id="mode-badge">🔒 學生瀏覽模式</span>
+        <div id="present-cloze-bar">
+          <span class="cloze-status" id="cloze-progress">挖空 0 / 0</span>
+          <button class="btn" id="btn-show-all-cloze" title="顯示本頁所有隱藏文字">👁️ 全部顯示</button>
+          <button class="btn" id="btn-hide-all-cloze" title="隱藏本頁所有挖空文字">🙈 全部隱藏</button>
+        </div>
+      </div>
+      <div class="header-right">
+        <select id="theme-select" class="sel" title="切換配色主題">
+          <option value="cream">🎨 奶油手繪風</option>
+          <option value="chalkboard">🖍️ 經典黑板風</option>
+          <option value="ocean">🌊 清新海洋藍</option>
+          <option value="sunset">☀️ 活力陽光橘</option>
+          <option value="morandi">🪻 優雅莫蘭迪紫</option>
+          <option value="dark">🌙 現代極簡深色</option>
+          <option value="matcha">🍵 清爽抹茶綠</option>
+          <option value="sakura">🌸 粉嫩櫻花風</option>
+          <option value="notebook">📜 復古牛皮紙風</option>
+          <option value="cyber">🚀 星空科技藍</option>
+        </select>
+        <button class="btn" id="btn-teacher-unlock" title="切換教師編輯模式 (E)">🔒 教師編輯</button>
+      </div>
+    </header>
+
+    <!-- ==================== 教師編輯工具列 ==================== -->
+    <section id="teacher-toolbar" aria-label="教師編輯工具列">
+      <div class="t-row">
+        <div class="t-group">
+          <button class="btn" id="btn-undo" title="復原 (Ctrl+Z)">↩️ 復原</button>
+          <button class="btn" id="btn-redo" title="重做 (Ctrl+Y)" disabled="">↪️ 重做</button>
+        </div>
+        <div class="t-group">
+          <button class="btn" id="btn-add-slide">＋ 新增頁</button>
+          <button class="btn danger" id="btn-del-slide">🗑 刪除頁</button>
+          <button class="btn" id="btn-move-prev">◀ 前移</button>
+          <button class="btn" id="btn-move-next">▶ 後移</button>
+          <button class="btn" id="btn-add-bullet">＋ 重點</button>
+          <button class="btn" id="btn-manage-links">🔗 新增連結按鈕</button>
+        </div>
+        <div class="t-group">
+          <button class="btn" id="btn-import-imgs">📷 匯入圖片</button>
+          <button class="btn" id="btn-insert-fimg">🖼️ 插入浮動圖片</button>
+          <button class="btn" id="btn-insert-ftxt">📝 插入浮動文字</button>
+          <button class="btn" id="btn-insert-video">🎬 插入雲端影片</button>
+          <button class="btn" id="btn-pass-through" title="開啟後可直接點選文字下方底圖（或按住 Alt 暫時穿透）">🖐️ 穿透選取底圖</button>
+          <button class="btn" id="btn-layers">📑 圖層 (0)</button>
+        </div>
+        <div class="t-group">
+          <button class="btn" id="btn-quiz-cfg">📝 測驗設定</button>
+          <button class="btn" id="btn-export-json" title="匯出 JSON 簡報檔以便快速備份與跨章節管理">📤 匯出 JSON</button>
+          <button class="btn" id="btn-import-json" title="匯入 JSON 簡報檔（支援取代或附加章節）">📥 匯入 JSON</button>
+          <button class="btn primary" id="btn-export-html">💾 匯出獨立檔</button>
+          <button class="btn" id="btn-chg-pwd">🔑 修改密碼</button>
+          <button class="btn" id="btn-lock-mode">🔓 鎖定返回瀏覽</button>
+        </div>
+      </div>
+
+      <!-- 行內局部文字格式列 -->
+      <div class="t-row">
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);">局部格式：</span>
+        <div class="t-group" id="inline-colors">
+          <button class="swatch" data-c="#ef4444" style="background:#ef4444" title="紅"></button>
+          <button class="swatch" data-c="#f97316" style="background:#f97316" title="橘"></button>
+          <button class="swatch" data-c="#eab308" style="background:#eab308" title="黃"></button>
+          <button class="swatch" data-c="#22c55e" style="background:#22c55e" title="綠"></button>
+          <button class="swatch" data-c="#3b82f6" style="background:#3b82f6" title="藍"></button>
+          <button class="swatch" data-c="#8b5cf6" style="background:#8b5cf6" title="紫"></button>
+          <button class="swatch" data-c="#111827" style="background:#111827" title="黑"></button>
+          <button class="swatch" data-c="#ffffff" style="background:#ffffff" title="白"></button>
+          <input type="color" id="inline-custom-color" value="#d97706" title="自訂文字色" style="width:22px;height:22px;border:none;background:transparent;cursor:pointer;">
+        </div>
+        <div class="t-group">
+          <select id="inline-size" class="sel" title="選取文字大小">
+            <option value="">字體大小</option>
+            <option value="2">小 (14px)</option>
+            <option value="3">標準 (18px)</option>
+            <option value="4">中大 (22px)</option>
+            <option value="5">大 (28px)</option>
+            <option value="6">特大 (36px)</option>
+          </select>
+          <button class="btn" id="fmt-b" title="粗體"><b>B</b></button>
+          <button class="btn" id="fmt-u" title="底線"><u>U</u></button>
+          <button class="btn" id="fmt-clr" title="清除格式">🧹 清除格式</button>
+          <button class="btn primary" id="fmt-cloze" title="將選取文字包成或移除 [[隱藏文字]]">👁️ 設為隱藏文字</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 主簡報舞台容器 ==================== -->
+    <main id="stage-container">
+      <!-- 浮動物件懸浮屬性編輯列（不擠壓舞台） -->
+      <section id="floating-prop-bar" aria-label="浮動物件屬性編輯列" class="dock-bottom"></section>
+
+      <!-- 16:9 簡報舞台 -->
+      <section id="stage-wrapper" aria-label="簡報舞台" style="width: 672px; height: 378px; --stage-scale: 0.6000;">
+        <div id="floating-layer-below" class="floating-layer"></div>
+        <div id="slide-viewport"></div>
+        <div id="floating-layer-above" class="floating-layer"></div>
+        <div id="floating-selection-overlay" class="" style="left: 137.018px; top: 93.6346px; width: 206.869px; height: 25.5977px;">
+          <div class="f-handle handle-w" data-handle="w" title="拖曳調整寬度"></div>
+          <div class="f-handle handle-e" data-handle="e" title="拖曳調整寬度"></div>
+          <div class="f-handle handle-s" data-handle="s" title="拖曳調整高度"></div>
+          <div class="f-handle handle-se" data-handle="se" title="拖曳調整寬度與高度"></div>
+        </div>
+        <canvas id="highlighter-canvas" class="stage-canvas" width="671" height="377"></canvas>
+        <canvas id="pen-canvas" class="stage-canvas" width="671" height="377"></canvas>
+        <canvas id="laser-canvas" class="stage-canvas" width="671" height="377"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <!-- 圖層清單面板 -->
+  <aside id="layer-panel">
+    <div class="lp-head">
+      <span>📑 浮動物件圖層</span>
+      <button class="btn" id="btn-close-lp" style="padding:2px 7px;">✕</button>
+    </div>
+    <div class="lp-body" id="layer-list"><div style="text-align:center;color:var(--text-muted);padding:14px;font-size:12.5px;">本頁尚無浮動物件</div></div>
+  </aside>
+
+  <!-- 畫筆 / 螢光筆彈出面板 -->
+  <div id="draw-popover">
+    <div id="pop-colors" style="display:inline-flex;gap:5px;align-items:center;"></div>
+    <div id="pop-sizes" style="display:inline-flex;gap:4px;align-items:center;"></div>
+  </div>
+
+  <!-- ==================== 底部課堂教學工具列 ==================== -->
+  <nav id="bottom-bar" aria-label="課堂教學工具列">
+    <button class="btn" id="btn-prev" title="上一頁">◀</button>
+    <div class="progress-wrap"><div class="progress-fill" id="progress-fill" style="width: 50%;"></div></div>
+    <span class="page-num" id="page-num">1 / 2</span>
+    <button class="btn" id="btn-next" title="下一頁">▶</button>
+    <button class="btn active" id="tool-pointer" title="指標模式 (V)">👆 指標</button>
+    <button class="btn" id="tool-pen" title="畫筆 (P)">✏️ 畫筆</button>
+    <button class="btn" id="tool-hl" title="螢光筆 (H)">🖍️ 螢光筆</button>
+    <button class="btn" id="tool-eraser" title="橡皮擦">🧹 橡皮擦</button>
+    <button class="btn danger" id="btn-clear-ink" title="清除本頁筆跡">🗑️ 清筆跡</button>
+    <button class="btn" id="tool-laser" title="雷射筆 (L)">🔴 雷射筆</button>
+    <button class="btn" id="btn-overview" title="投影片總覽 (G)">📑 總覽</button>
+    <button class="btn primary" id="btn-quiz" style="display: none;">📝 隨堂測驗</button>
+    <button class="btn" id="btn-fs" title="全螢幕 (F)">⛶ 全螢幕</button>
+    <button class="btn" id="btn-collapse-bar" title="收合工具列">▼</button>
+  </nav>
+  <button class="btn" id="expand-bar-btn">▲ 工具列</button>
+
+  <!-- 隱藏檔案輸入 -->
+  <input type="file" id="in-fimg" accept="image/*" style="display:none;">
+  <input type="file" id="in-slides" accept="image/*" multiple="" style="display:none;">
+  <input type="file" id="in-json" accept=".json,application/json" style="display:none;">
+
+  <!-- 通用 Modal -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div id="modal-box" class="modal-box">
+      <div class="modal-head">
+        <span id="modal-title">📝 測驗設定</span>
+        <button class="btn" id="modal-x" style="padding:2px 8px;">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"><div>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="qc-show"> 顯示底部測驗按鈕
+          </label>
+          <div class="field"><label>按鈕名稱</label><input id="qc-lbl" class="txt-in" value="📝 隨堂測驗"></div>
+          <div class="field"><label>外部測驗網址（留空則開啟內建 4 題創用 CC 測驗）</label><input id="qc-url" class="txt-in" placeholder="https://..." value=""></div>
+        </div></div>
+      <div class="modal-foot" id="modal-foot"><button class="btn ">取消</button><button class="btn primary">儲存</button></div>
+    </div>
+  </div>
+
+  <!-- Toast 與吸管浮標 -->
+  <div id="toast-container"></div>
+  <div id="eyedropper-badge"><span id="eyedropper-dot"></span><span id="eyedropper-hex">#FFFFFF</span></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. 預設資料（10 頁《創用 CC 授權大解密！》與 4 題測驗）
+         ========================================================= */
+      const DEFAULT_PWD_B64 = 'MjIwNTg4NjY=';
+
+      const BUILTIN_QUIZ = [
+        {
+          q: '1. 創用 CC（Creative Commons）授權的核心精神是什麼？',
+          opts: ['完全放棄所有著作權', '保留部分權利，讓創作者彈性授權他人合法使用', '禁止任何人在網路上轉載作品', '僅限付費商業軟體使用'],
+          ans: 1
+        },
+        {
+          q: '2. 授權要素「BY」代表使用作品時必須遵守什麼？',
+          opts: ['非商業性使用', '禁止改作', '姓名標示（標明原作者與出處）', '相同方式分享'],
+          ans: 2
+        },
+        {
+          q: '3. 標示「CC BY-NC-ND」的圖片，下列哪種用法是合法的？',
+          opts: ['印在商品上販售', '裁切改圖後重新發布', '原封不動用於非營利課堂簡報並標示原作者', '移除原作者姓名後放上部落格'],
+          ans: 2
+        },
+        {
+          q: '4. 標示「SA（相同方式分享）」的作品改作後必須遵守什麼？',
+          opts: ['改作後的新作品須採用相同或相容的創用 CC 條款釋出', '可自由改為保留所有權利', '必須付費給原作者', '只能自己看不能分享'],
+          ans: 0
+        }
+      ];
+
+      function createDefaultState() {
+        return {
+          theme: 'cream',
+          passwordHash: DEFAULT_PWD_B64,
+          quizSettings: { show: true, label: '📝 隨堂測驗', url: '' },
+          drawings: {},
+          slides: [
+            {
+              id: 's1', title: '創用 CC 授權大解密！', subtitle: '渺小創作者的安心生存指南',
+              layout: 'text', mediaUrl: '', links: [], floatingImages: [],
+              bullets: [
+                '網路上的圖片、音樂與文章，預設都受[[著作權法]]保護。',
+                '創用 CC（[[Creative Commons]]）提供一套清楚易懂的授權標章。',
+                '核心精神：從「保留所有權利」轉向「[[保留部分權利]]」。'
+              ]
+            },
+            {
+              id: 's2', title: '為什麼需要創用 CC？', subtitle: '讓好作品安全流通，減少授權溝通成本',
+              layout: 'text', mediaUrl: '', links: [], floatingImages: [],
+              bullets: [
+                '傳統授權每次使用都須[[逐一聯繫原作者]]，耗時又容易卡關。',
+                '創用 CC 讓創作者預先宣告「[[你可以怎麼使用我的作品]]」。',
+                '維基百科、教育資源與開放政府資料都廣泛採用創用 CC。'
+              ]
+            },
+            {
+              id: 's3', title: '四大核心要素（上）：BY 與 NC', subtitle: '看懂最常見的姓名標示與非商業條款',
+              layout: 'text', mediaUrl: '', links: [], floatingImages: [],
+              bullets: [
+                '👤 <b>BY（[[姓名標示]]）</b>：所有創用 CC 條款皆必備，須標明原作者。',
+                '💰 <b>NC（[[非商業性]]）</b>：不可將作品用於營利或商業用途。',
+                '💡 課堂教學簡報與學生作業通常屬於[[非商業性]]使用。'
+              ]
+            },
+            {
+              id: 's4', title: '四大核心要素（下）：ND 與 SA', subtitle: '搞懂能不能改圖、翻譯與二次創作',
+              layout: 'text', mediaUrl: '', links: [], floatingImages: [],
+              bullets: [
+                '🚫 <b>ND（[[禁止改作]]）</b>：必須原樣使用，不可裁切、改字或混音。',
+                '🔄 <b>SA（[[相同方式分享]]）</b>：允許改作，但新作品須用[[相同條款]]釋出。',
+                '⚠️ ND 與 SA 彼此互斥，不會同時出現在同一組授權中。'
+              ]
+            },
+            {
+              id: 's5', title: '六種常見創用 CC 授權組合', subtitle: '從最寬鬆到最嚴格一次掌握',
+              layout: 'text', mediaUrl: '', links: [], floatingImages: [],
+              bullets: [
+                '寬鬆級：<b>[[CC BY]]</b>（只需標示姓名）、<b>[[CC BY-SA]]</b>（維基百科採用）。',
+                '中度級：<b>CC BY-ND</b>（可商用不可改作）、<b>CC BY-NC</b>（不可商用可改作）。',
+                '嚴格級：<b>CC BY-NC-SA</b>、<b>[[CC BY-NC-ND]]</b>（僅供非營利原樣轉載）。'
+              ]
+            },
+            {
+              id: 's6', title: 'CC0 公眾領域貢獻宣告', subtitle: '連姓名標示都不強制的超自由授權',
+              layout: 'text', mediaUrl: '', links: [], floatingImages: [],
+              bullets: [
+                '<b>[[CC0]]</b> 代表創作者在法律允許範圍內放棄所有著作權。',
+                '任何人皆可自由複製、修改、散布，甚至用於[[商業用途]]。',
+                '雖不強制，但基於尊重與學術倫理，仍建議養成[[註明來源]]的好習慣。'
+              ]
+            },
+            {
+              id: 's7', title: '專業標示出處：TASL 原則', subtitle: '四個要素讓你引用素材零失誤',
+              layout: 'text', mediaUrl: '', links: [], floatingImages: [],
+              bullets: [
+                '<b>T（Title）</b>：作品[[名稱]]（無標題可簡述內容）。',
+                '<b>A（Author）</b>：[[原作者]]姓名或帳號。',
+                '<b>S（Source）</b>：作品原始[[來源網址]]。',
+                '<b>L（License）</b>：所採用的[[創用 CC 條款]]名稱與版本。'
+              ]
+            },
+            {
+              id: 's8', title: '著作權常見迷思大破解', subtitle: '別再踩到侵權地雷！',
+              layout: 'text', mediaUrl: '', links: [], floatingImages: [],
+              bullets: [
+                '迷思 1：「Google 搜得到、免費下載的就是創用 CC？」→ [[錯誤！]] 預設皆受保護。',
+                '迷思 2：「只要註明出處就能隨便用？」→ [[錯誤！]] 仍須確認授權或合理使用。',
+                '迷思 3：「CC BY-NC-ND 可以截圖加字嗎？」→ [[不可以]]，ND 禁止改作。'
+              ]
+            },
+            {
+              id: 's9', title: '安心素材資源寶庫', subtitle: '點擊下方按鈕直接探索合法 CC 圖片與音樂',
+              layout: 'text', mediaUrl: '', floatingImages: [],
+              bullets: [
+                '<b>Openverse</b>：專門搜尋數億張[[創用 CC]] 圖片與音訊的開放搜尋引擎。',
+                '<b>ccMixter</b>：全球音樂創作者分享[[創用 CC 音樂]]與配樂的社群平台。',
+                '下載前別忘了檢查授權標示，並依照 [[TASL]] 原則標明出處！'
+              ],
+              links: [
+                { label: '🖼️ 前往 Openverse 找 CC 圖片', url: 'https://openverse.org/' },
+                { label: '🎵 前往 ccMixter 找 CC 音樂', url: 'http://ccmixter.org/' }
+              ]
+            },
+            {
+              id: 's10', title: '總結與隨堂挑戰', subtitle: '成為尊重智慧財產權的數位創作者',
+              layout: 'text', mediaUrl: '', links: [], floatingImages: [],
+              bullets: [
+                '使用前先看清四大圖示：[[BY]]、[[NC]]、[[ND]]、[[SA]]。',
+                '引用時牢記 <b>[[TASL]]</b> 標示原則，保護自己也尊重原作者。',
+                '點擊底部「📝 隨堂測驗」按鈕，馬上測試你的創用 CC 功力！'
+              ]
+            }
+          ]
+        };
+      }
+
+      /* =========================================================
+         2. 執行期狀態與 DOM 參照
+         ========================================================= */
+      let appState = createDefaultState();
+      let curIdx = 0;
+      let isEdit = false;
+      let selFloatId = null;
+      let editTextId = null;
+      let passThrough = false;
+      let altDown = false;
+
+      const MAX_UNDO = 50;
+      let undoStack = [];
+      let redoStack = [];
+
+      let activeTool = 'pointer';
+      let penColor = '#ef4444', penSize = 4;
+      let hlColor = '#facc15', hlSize = 22;
+      let eraserSize = 26;
+      let drawingNow = false, lastPt = null;
+      let laserTrail = [], laserRaf = null;
+
+      let eyeState = null;
+      let lastWheelTs = 0;
+      let propBarDockBottom = false;
+
+      const $ = (id) => document.getElementById(id);
+      const stageContainer = $('stage-container');
+      const stage = $('stage-wrapper');
+      const viewport = $('slide-viewport');
+      const layerBelow = $('floating-layer-below');
+      const layerAbove = $('floating-layer-above');
+      const selOverlay = $('floating-selection-overlay');
+      const propBar = $('floating-prop-bar');
+      const penCvs = $('pen-canvas');
+      const hlCvs = $('highlighter-canvas');
+      const laserCvs = $('laser-canvas');
+      const lpEl = $('layer-panel');
+      const lpList = $('layer-list');
+      const modalBg = $('modal-backdrop');
+      const modalBox = $('modal-box');
+
+      /* =========================================================
+         3. 工具函式：Toast、Undo/Redo、色彩與連結格式化
+         ========================================================= */
+      function toast(msg, ms = 2400) {
+        const box = $('toast-container');
+        if (!box) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s';
+          setTimeout(() => el.remove(), 260);
+        }, ms);
+      }
+
+      const clone = (o) => JSON.parse(JSON.stringify(o));
+      const curSlide = () => appState.slides[curIdx];
+      const uid = (p) => p + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+
+      function pushHistory() {
+        undoStack.push(clone(appState));
+        if (undoStack.length > MAX_UNDO) undoStack.shift();
+        redoStack = [];
+        syncHistoryBtns();
+      }
+
+      function doUndo() {
+        if (!undoStack.length) return;
+        redoStack.push(clone(appState));
+        appState = undoStack.pop();
+        if (curIdx >= appState.slides.length) curIdx = Math.max(0, appState.slides.length - 1);
+        selFloatId = null; editTextId = null;
+        applyTheme(appState.theme);
+        renderSlide();
+        syncHistoryBtns();
+        toast('已復原');
+      }
+
+      function doRedo() {
+        if (!redoStack.length) return;
+        undoStack.push(clone(appState));
+        appState = redoStack.pop();
+        if (curIdx >= appState.slides.length) curIdx = Math.max(0, appState.slides.length - 1);
+        selFloatId = null; editTextId = null;
+        applyTheme(appState.theme);
+        renderSlide();
+        syncHistoryBtns();
+        toast('已重做');
+      }
+
+      function syncHistoryBtns() {
+        const u = $('btn-undo'), r = $('btn-redo');
+        if (u) u.disabled = undoStack.length === 0;
+        if (r) r.disabled = redoStack.length === 0;
+      }
+
+      function applyTheme(t) {
+        appState.theme = t || 'cream';
+        document.body.setAttribute('data-theme', appState.theme);
+        const sel = $('theme-select');
+        if (sel) sel.value = appState.theme;
+      }
+
+      function stripTags(html) {
+        const d = document.createElement('div');
+        d.innerHTML = html || '';
+        return (d.textContent || '').trim();
+      }
+
+      function renderCloze(html) {
+        return (html || '').replace(/\[\[([^\]]+)\]\]/g, '<span class="cloze-pill" tabindex="0" role="button">$1</span>');
+      }
+
+      function hexToRgba(hex, alpha) {
+        if (!hex || hex === 'transparent') return 'transparent';
+        const c = hex.replace('#', '');
+        const f = c.length === 3 ? c.split('').map((x) => x + x).join('') : c;
+        const n = parseInt(f, 16);
+        if (Number.isNaN(n)) return hex;
+        return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${Math.max(0, Math.min(1, alpha))})`;
+      }
+
+      function rgbToHex(str) {
+        if (!str || str === 'transparent') return null;
+        const m = str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+        if (!m || (m[4] !== undefined && parseFloat(m[4]) === 0)) return null;
+        const h = (v) => Number(v).toString(16).padStart(2, '0').toUpperCase();
+        return '#' + h(m[1]) + h(m[2]) + h(m[3]);
+      }
+
+      function normalizeUrl(url) {
+        const u = (url || '').trim();
+        if (!u) return '';
+        if (/^(https?:\/\/|mailto:|tel:)/i.test(u)) return u;
+        return 'https://' + u;
+      }
+
+      // 解析 Google 雲端硬碟影片連結或檔案 ID，轉為零廣告標準 /preview 嵌入網址
+      function parseDriveVideoUrl(input) {
+        const raw = (input || '').trim();
+        if (!raw) return '';
+        const patterns = [
+          /\/file\/d\/([a-zA-Z0-9_-]{15,})/,
+          /[?&]id=([a-zA-Z0-9_-]{15,})/,
+          /\/d\/([a-zA-Z0-9_-]{15,})/,
+          /^([a-zA-Z0-9_-]{15,})$/
+        ];
+        for (const re of patterns) {
+          const m = raw.match(re);
+          if (m && m[1]) return `https://drive.google.com/file/d/${m[1]}/preview`;
+        }
+        return '';
+      }
+
+      function syncActiveEditsToState() {
+        const s = curSlide();
+        if (!s) return;
+        const tEl = viewport.querySelector('[data-field="title"]');
+        if (tEl && tEl.isContentEditable) s.title = tEl.innerHTML;
+        const subEl = viewport.querySelector('[data-field="subtitle"]');
+        if (subEl && subEl.isContentEditable) s.subtitle = subEl.innerHTML;
+        viewport.querySelectorAll('.bullet-txt[data-bullet-idx]').forEach((el) => {
+          const idx = Number(el.dataset.bulletIdx);
+          if (el.isContentEditable && !Number.isNaN(idx) && s.bullets[idx] !== undefined) {
+            s.bullets[idx] = el.innerHTML;
+          }
+        });
+        if (editTextId) {
+          const inner = stage.querySelector(`.f-item[data-fid="${editTextId}"] .f-text-inner`);
+          const it = (s.floatingImages || []).find((x) => x.id === editTextId);
+          if (inner && it) it.html = inner.innerHTML;
+        }
+      }
+
+      /* =========================================================
+         4. 投影片渲染與挖空進度更新
+         ========================================================= */
+      function buildLinksRow(s, isFullImg) {
+        if (!s.links || !s.links.length) return null;
+        const lr = document.createElement('div');
+        lr.className = 'links-row' + (isFullImg ? ' full-img-links' : '');
+        s.links.forEach((lnk, idx) => {
+          const wrap = document.createElement('span');
+          wrap.className = 'link-chip-wrap';
+          const a = document.createElement('a');
+          a.className = 'link-chip';
+          a.href = normalizeUrl(lnk.url) || '#';
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = lnk.label || lnk.url;
+          a.addEventListener('click', (e) => { if (isEdit) e.preventDefault(); });
+          wrap.appendChild(a);
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'link-del-btn';
+          del.title = '刪除此連結按鈕';
+          del.textContent = '✕';
+          del.addEventListener('click', (e) => {
+            e.stopPropagation();
+            pushHistory();
+            s.links.splice(idx, 1);
+            renderSlide();
+          });
+          wrap.appendChild(del);
+          lr.appendChild(wrap);
+        });
+        return lr;
+      }
+
+      function updateClozeCounter() {
+        const pills = stage.querySelectorAll('.cloze-pill');
+        const revealed = stage.querySelectorAll('.cloze-pill.revealed').length;
+        const el = $('cloze-progress');
+        if (el) el.textContent = `挖空 ${revealed} / ${pills.length}`;
+      }
+
+      function renderSlide() {
+        const s = curSlide();
+        if (!s) return;
+        if (!Array.isArray(s.bullets)) s.bullets = [];
+        if (!Array.isArray(s.links)) s.links = [];
+        if (!Array.isArray(s.floatingImages)) s.floatingImages = [];
+
+        const pageText = `${curIdx + 1} / ${appState.slides.length}`;
+        $('page-num').textContent = pageText;
+        const topPage = $('top-page-num');
+        if (topPage) topPage.textContent = pageText;
+        $('progress-fill').style.width = `${((curIdx + 1) / appState.slides.length) * 100}%`;
+
+        const qBtn = $('btn-quiz');
+        if (qBtn) {
+          qBtn.style.display = appState.quizSettings.show ? 'inline-flex' : 'none';
+          qBtn.textContent = appState.quizSettings.label || '📝 隨堂測驗';
+        }
+
+        stage.classList.toggle('full-img', s.layout === 'full-image');
+        viewport.innerHTML = '';
+
+        if (s.layout === 'full-image' && s.mediaUrl) {
+          const box = document.createElement('div');
+          box.className = 'full-img-box';
+          const img = document.createElement('img');
+          img.src = s.mediaUrl;
+          img.alt = stripTags(s.title) || '投影片圖片';
+          box.appendChild(img);
+          viewport.appendChild(box);
+          const fullLinks = buildLinksRow(s, true);
+          if (fullLinks) viewport.appendChild(fullLinks);
+        } else {
+          const head = document.createElement('div');
+          head.className = 's-header';
+
+          const tw = document.createElement('div');
+          tw.style.flex = '1';
+
+          const h1 = document.createElement('h1');
+          h1.className = 's-title';
+          h1.dataset.field = 'title';
+          h1.innerHTML = isEdit ? s.title : renderCloze(s.title);
+          if (isEdit) {
+            h1.contentEditable = 'true';
+            h1.addEventListener('blur', () => {
+              if (h1.innerHTML !== s.title) { pushHistory(); s.title = h1.innerHTML; }
+            });
+          }
+          tw.appendChild(h1);
+
+          if (s.subtitle || isEdit) {
+            const sub = document.createElement('div');
+            sub.className = 's-sub';
+            sub.dataset.field = 'subtitle';
+            sub.innerHTML = isEdit ? (s.subtitle || '') : renderCloze(s.subtitle || '');
+            if (isEdit) {
+              sub.contentEditable = 'true';
+              sub.addEventListener('blur', () => {
+                if (sub.innerHTML !== (s.subtitle || '')) { pushHistory(); s.subtitle = sub.innerHTML; }
+              });
+            }
+            tw.appendChild(sub);
+          }
+
+          const badge = document.createElement('span');
+          badge.className = 's-badge';
+          badge.textContent = `PAGE ${curIdx + 1}`;
+          head.appendChild(tw);
+          head.appendChild(badge);
+          viewport.appendChild(head);
+
+          const body = document.createElement('div');
+          body.className = 's-body' + (s.layout === 'split' && s.mediaUrl ? ' split' : '');
+
+          if (s.layout === 'video' && s.videoUrl) {
+            const col = document.createElement('div');
+            col.className = 's-text-col';
+            col.style.height = '100%';
+
+            const vWrap = document.createElement('div');
+            vWrap.className = 's-video-wrap';
+            const ifr = document.createElement('iframe');
+            ifr.src = s.videoUrl;
+            ifr.allow = 'autoplay; fullscreen';
+            ifr.allowFullscreen = true;
+            ifr.title = stripTags(s.title) || '教學影片';
+            vWrap.appendChild(ifr);
+            col.appendChild(vWrap);
+
+            if (s.links.length > 0) {
+              const lr = buildLinksRow(s, false);
+              if (lr) col.appendChild(lr);
+            }
+            body.appendChild(col);
+          } else {
+            const col = document.createElement('div');
+            col.className = 's-text-col';
+
+            const ul = document.createElement('ul');
+            ul.className = 'bullets';
+
+            s.bullets.forEach((bHtml, idx) => {
+              const li = document.createElement('li');
+              li.className = 'bullet-li';
+
+              const dot = document.createElement('span');
+              dot.className = 'bullet-dot';
+
+              const txt = document.createElement('div');
+              txt.className = 'bullet-txt';
+              txt.dataset.bulletIdx = String(idx);
+              txt.innerHTML = isEdit ? bHtml : renderCloze(bHtml);
+              if (isEdit) {
+                txt.contentEditable = 'true';
+                txt.addEventListener('blur', () => {
+                  if (txt.innerHTML !== s.bullets[idx]) { pushHistory(); s.bullets[idx] = txt.innerHTML; }
+                });
+              }
+
+              const del = document.createElement('button');
+              del.className = 'bullet-del';
+              del.textContent = '✕';
+              del.title = '刪除此重點';
+              del.addEventListener('click', () => {
+                pushHistory();
+                s.bullets.splice(idx, 1);
+                renderSlide();
+              });
+
+              li.appendChild(dot);
+              li.appendChild(txt);
+              li.appendChild(del);
+              ul.appendChild(li);
+            });
+            col.appendChild(ul);
+
+            if (s.links.length > 0) {
+              const lr = buildLinksRow(s, false);
+              if (lr) col.appendChild(lr);
+            }
+
+            body.appendChild(col);
+
+            if (s.layout === 'split' && s.mediaUrl) {
+              const mc = document.createElement('div');
+              mc.className = 's-media-col';
+              const img = document.createElement('img');
+              img.src = s.mediaUrl;
+              img.alt = '配圖';
+              mc.appendChild(img);
+              body.appendChild(mc);
+            }
+          }
+
+          viewport.appendChild(body);
+        }
+
+        renderFloats();
+        renderLayerPanel();
+        restoreDrawing();
+        updateClozeCounter();
+      }
+
+      stage.addEventListener('click', (e) => {
+        if (isEdit || activeTool !== 'pointer') return;
+        const pill = e.target.closest('.cloze-pill');
+        if (pill) {
+          pill.classList.toggle('revealed');
+          updateClozeCounter();
+        }
+      });
+
+      $('btn-show-all-cloze').addEventListener('click', () => {
+        stage.querySelectorAll('.cloze-pill').forEach((p) => p.classList.add('revealed'));
+        updateClozeCounter();
+      });
+      $('btn-hide-all-cloze').addEventListener('click', () => {
+        stage.querySelectorAll('.cloze-pill').forEach((p) => p.classList.remove('revealed'));
+        updateClozeCounter();
+      });
+
+      /* =========================================================
+         5. 浮動物件（圖片 + 文字方塊 共用圖層與樣式控制）
+         ========================================================= */
+      function normalizeFloat(it, i) {
+        if (!it.objType) it.objType = it.kind || it.itemType || 'image';
+        if (!it.layerGroup) it.layerGroup = 'above';
+        if (typeof it.zIndex !== 'number') it.zIndex = i + 1;
+        if (typeof it.x !== 'number') it.x = it.objType === 'video' ? 22 : 30;
+        if (typeof it.y !== 'number') it.y = it.objType === 'video' ? 22 : 30;
+        if (typeof it.width !== 'number') it.width = it.objType === 'video' ? 56 : (it.objType === 'text' ? 36 : 30);
+        if (typeof it.linkUrl !== 'string') it.linkUrl = '';
+        if (it.objType === 'video') {
+          if (typeof it.height !== 'number') it.height = 56;
+          if (typeof it.title !== 'string') it.title = '教學影片';
+          if (it.videoUrl) it.videoUrl = parseDriveVideoUrl(it.videoUrl) || it.videoUrl;
+        }
+        if (it.objType === 'text') {
+          if (typeof it.height !== 'number') it.height = null;
+          if (typeof it.fontSize !== 'number') it.fontSize = 28;
+          if (typeof it.html !== 'string') it.html = '雙擊編輯浮動文字';
+          if (typeof it.borderStyle !== 'string') it.borderStyle = 'none';
+          if (typeof it.borderWidth !== 'number') it.borderWidth = 0;
+          if (typeof it.borderColor !== 'string') it.borderColor = '#4A3728';
+          if (typeof it.bgColor !== 'string') it.bgColor = 'transparent';
+          if (typeof it.bgOpacity !== 'number') it.bgOpacity = 1;
+        }
+        return it;
+      }
+
+      function applyTextBoxStyle(el, it) {
+        const hasBorder = it.borderStyle && it.borderStyle !== 'none' && it.borderWidth > 0;
+        el.style.setProperty('--ft-size', String(it.fontSize || 28));
+        el.style.setProperty('--ft-bw', String(hasBorder ? it.borderWidth : 0));
+        el.style.fontWeight = '700';
+        el.style.color = it.color || 'var(--text-main)';
+        el.style.borderStyle = hasBorder ? it.borderStyle : 'none';
+        el.style.borderColor = hasBorder ? (it.borderColor || '#4A3728') : 'transparent';
+        el.style.backgroundColor = (it.bgColor && it.bgColor !== 'transparent')
+          ? hexToRgba(it.bgColor, typeof it.bgOpacity === 'number' ? it.bgOpacity : 1)
+          : 'transparent';
+      }
+
+      function renderFloats() {
+        const s = curSlide();
+        layerBelow.innerHTML = '';
+        layerAbove.innerHTML = '';
+
+        const items = (s.floatingImages || []).map((it, i) => normalizeFloat(it, i));
+        $('btn-layers').textContent = `📑 圖層 (${items.length})`;
+        const sorted = [...items].sort((a, b) => a.zIndex - b.zIndex);
+
+        sorted.forEach((it) => {
+          const el = document.createElement('div');
+          el.className = `f-item type-${it.objType}` + (it.linkUrl ? ' has-link' : '');
+          el.dataset.fid = it.id;
+          el.style.left = it.x + '%';
+          el.style.top = it.y + '%';
+          el.style.width = it.width + '%';
+          if (it.objType === 'text' || it.objType === 'video') {
+            el.style.height = typeof it.height === 'number' ? it.height + '%' : 'auto';
+          }
+          el.style.zIndex = String(it.zIndex);
+          if (it.linkUrl) {
+            el.title = isEdit ? `已設連結：${it.linkUrl}` : `點擊前往：${it.linkUrl}`;
+          }
+
+          if (it.objType === 'image') {
+            const img = document.createElement('img');
+            img.src = it.src;
+            img.alt = it.name || '浮動圖片';
+            img.draggable = false;
+            el.appendChild(img);
+          } else if (it.objType === 'video') {
+            const ifr = document.createElement('iframe');
+            ifr.src = it.videoUrl || '';
+            ifr.allow = 'autoplay; fullscreen';
+            ifr.allowFullscreen = true;
+            ifr.title = it.title || '教學影片';
+            el.appendChild(ifr);
+            const mask = document.createElement('div');
+            mask.className = 'f-video-mask';
+            mask.innerHTML = `<span>🎬 ${stripTags(it.title) || '雲端影片'}（瀏覽模式可播放）</span>`;
+            el.appendChild(mask);
+          } else {
+            applyTextBoxStyle(el, it);
+            const inner = document.createElement('div');
+            inner.className = 'f-text-inner';
+            const editingThis = isEdit && editTextId === it.id;
+            if (editingThis) {
+              el.classList.add('editing');
+              inner.contentEditable = 'true';
+              inner.innerHTML = it.html;
+              inner.addEventListener('blur', () => {
+                setTimeout(() => {
+                  const act = document.activeElement;
+                  if (act && ($('teacher-toolbar').contains(act) || propBar.contains(act))) return;
+                  finishTextEdit(it.id, inner.innerHTML);
+                }, 120);
+              });
+            } else {
+              inner.innerHTML = isEdit ? it.html : renderCloze(it.html);
+            }
+            el.appendChild(inner);
+
+            el.addEventListener('dblclick', (e) => {
+              if (!isEdit) return;
+              e.stopPropagation();
+              startTextEdit(it.id);
+            });
+          }
+
+          if (it.linkUrl) {
+            const lBadge = document.createElement('span');
+            lBadge.className = 'f-link-badge';
+            lBadge.textContent = '🔗';
+            lBadge.title = it.linkUrl;
+            el.appendChild(lBadge);
+          }
+
+          el.addEventListener('click', (e) => {
+            if (isEdit || activeTool !== 'pointer' || !it.linkUrl) return;
+            if (e.target.closest('.cloze-pill')) return;
+            e.stopPropagation();
+            const targetUrl = normalizeUrl(it.linkUrl);
+            if (targetUrl) window.open(targetUrl, '_blank', 'noopener,noreferrer');
+          });
+
+          el.addEventListener('pointerdown', (e) => {
+            if (!isEdit) return;
+            if (it.objType === 'text' && editTextId === it.id) { e.stopPropagation(); return; }
+            e.stopPropagation();
+            selectFloat(it.id);
+            dragFloat(e, it);
+          });
+
+          (it.layerGroup === 'below' ? layerBelow : layerAbove).appendChild(el);
+        });
+
+        updateSelectionBox();
+      }
+
+      function selectFloat(id) {
+        if (editTextId && editTextId !== id) {
+          const prev = stage.querySelector(`.f-item[data-fid="${editTextId}"] .f-text-inner`);
+          if (prev) finishTextEdit(editTextId, prev.innerHTML);
+        }
+        selFloatId = id;
+        updateSelectionBox();
+        renderLayerPanel();
+      }
+
+      function clearSelection() {
+        if (editTextId) {
+          const prev = stage.querySelector(`.f-item[data-fid="${editTextId}"] .f-text-inner`);
+          if (prev) finishTextEdit(editTextId, prev.innerHTML);
+        }
+        selFloatId = null;
+        updateSelectionBox();
+        renderLayerPanel();
+      }
+
+      function startTextEdit(id) {
+        selFloatId = id;
+        editTextId = id;
+        renderFloats();
+        const inner = stage.querySelector(`.f-item[data-fid="${id}"] .f-text-inner`);
+        if (inner) {
+          inner.focus();
+          const r = document.createRange();
+          r.selectNodeContents(inner);
+          r.collapse(false);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(r);
+        }
+      }
+
+      function finishTextEdit(id, html) {
+        const it = (curSlide().floatingImages || []).find((x) => x.id === id);
+        if (it && it.html !== html) { pushHistory(); it.html = html; }
+        editTextId = null;
+        renderFloats();
+        renderLayerPanel();
+      }
+
+      function formatFloatSize(it) {
+        const x = Number(it.x || 0).toFixed(1);
+        const y = Number(it.y || 0).toFixed(1);
+        const w = Math.round(it.width);
+        const h = (it.objType === 'text' || it.objType === 'video')
+          ? (typeof it.height === 'number' ? `${Math.round(it.height)}%` : '自動')
+          : '等比';
+        return `X:${x}% Y:${y}% · ${w}%×${h}`;
+      }
+
+      function updateSelectionBox() {
+        if (!isEdit || !selFloatId) {
+          selOverlay.classList.remove('visible', 'is-image', 'is-editing');
+          propBar.classList.remove('visible');
+          propBar.innerHTML = '';
+          return;
+        }
+        const it = (curSlide().floatingImages || []).find((x) => x.id === selFloatId);
+        const dom = stage.querySelector(`.f-item[data-fid="${selFloatId}"]`);
+        if (!it || !dom) {
+          selOverlay.classList.remove('visible', 'is-image', 'is-editing');
+          propBar.classList.remove('visible');
+          propBar.innerHTML = '';
+          return;
+        }
+
+        const sr = stage.getBoundingClientRect();
+        const ir = dom.getBoundingClientRect();
+        selOverlay.style.left = (ir.left - sr.left) + 'px';
+        selOverlay.style.top = (ir.top - sr.top) + 'px';
+        selOverlay.style.width = ir.width + 'px';
+        selOverlay.style.height = ir.height + 'px';
+        selOverlay.classList.add('visible');
+        selOverlay.classList.toggle('is-image', it.objType === 'image');
+        selOverlay.classList.toggle('is-editing', it.objType === 'text' && editTextId === it.id);
+        buildFloatPropBar(it);
+        propBar.classList.add('visible');
+      }
+
+      function buildFloatPropBar(it) {
+        propBar.innerHTML = '';
+        propBar.classList.toggle('dock-bottom', propBarDockBottom);
+        const r1 = document.createElement('div');
+        r1.className = 'fc-row';
+        propBar.appendChild(r1);
+
+        const mkBtn = (p, txt, tip, fn, cls = '', disabled = false) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'fc-btn ' + cls; b.textContent = txt; b.title = tip;
+          b.disabled = disabled;
+          b.addEventListener('pointerdown', (e) => e.stopPropagation());
+          b.addEventListener('click', (e) => { e.stopPropagation(); fn(); });
+          p.appendChild(b);
+          return b;
+        };
+        const mkSep = (p) => { const s = document.createElement('span'); s.className = 'fc-sep'; p.appendChild(s); };
+        const mkLbl = (p, t) => { const l = document.createElement('span'); l.className = 'fc-lbl'; l.textContent = t; p.appendChild(l); };
+
+        const tag = document.createElement('span');
+        tag.className = 'fc-tag';
+        const typeLbl = it.objType === 'text' ? '📝 浮動文字' : (it.objType === 'video' ? '🎬 浮動影片' : '🖼️ 浮動圖片');
+        tag.textContent = `${typeLbl} · ${it.layerGroup === 'above' ? '文字上方' : '文字下方'} · L${it.zIndex}`;
+        r1.appendChild(tag);
+
+        mkBtn(r1, '⬆️', '移至最上層', () => reorderFloat(it.id, 'top'));
+        mkBtn(r1, '🔼', '上移一層', () => reorderFloat(it.id, 'up'));
+        mkBtn(r1, '🔽', '下移一層', () => reorderFloat(it.id, 'down'));
+        mkBtn(r1, '⬇️', '移至最下層', () => reorderFloat(it.id, 'bottom'));
+        mkBtn(r1, it.layerGroup === 'above' ? '📄 移至文字下方' : '📄 移至文字上方', '切換上下圖層群組', () => toggleLayerGroup(it.id));
+
+        mkSep(r1);
+        if (it.objType === 'video') {
+          mkBtn(r1, '🎬 更換影片網址', '修改此浮動影片的 Google 雲端硬碟連結', () => openEditVideoFloatModal(it.id));
+        } else {
+          mkBtn(r1, it.linkUrl ? '🔗 已設連結' : '🔗 設為連結', it.linkUrl ? `目前連結：${it.linkUrl}` : '將此浮動物件設為超連結按鈕', () => openFloatLinkModal(it.id), it.linkUrl ? 'active-link' : '');
+        }
+        mkBtn(r1, '🗑️ 刪除', '刪除此浮動物件', () => deleteFloat(it.id), 'danger');
+
+        mkSep(r1);
+        const posReadout = document.createElement('span');
+        posReadout.id = 'prop-size-readout';
+        posReadout.className = 'fc-size-info';
+        posReadout.title = '方向鍵微調 0.2%，Shift+方向鍵移動 1%';
+        posReadout.textContent = formatFloatSize(it);
+        r1.appendChild(posReadout);
+
+        mkBtn(r1, propBarDockBottom ? '↕️ 移至頂部' : '↕️ 移至底部', '切換屬性列停靠於舞台頂部或底部', () => {
+          propBarDockBottom = !propBarDockBottom;
+          propBar.classList.toggle('dock-bottom', propBarDockBottom);
+          buildFloatPropBar(it);
+        });
+
+        if (it.objType === 'text') {
+          const r2 = document.createElement('div');
+          r2.className = 'fc-row';
+          propBar.appendChild(r2);
+
+          mkBtn(r2, '✏️ 編輯文字', '雙擊方塊或點此進入原地編輯', () => startTextEdit(it.id));
+          mkSep(r2);
+
+          mkBtn(r2, 'A-', '縮小字體', () => { pushHistory(); it.fontSize = Math.max(12, it.fontSize - 2); renderFloats(); });
+          const sz = document.createElement('span');
+          sz.style.cssText = 'font-size:11.5px;font-weight:700;min-width:34px;text-align:center;';
+          sz.textContent = it.fontSize + 'px';
+          r2.appendChild(sz);
+          mkBtn(r2, 'A+', '放大字體', () => { pushHistory(); it.fontSize = Math.min(120, it.fontSize + 2); renderFloats(); });
+
+          const tc = document.createElement('input');
+          tc.type = 'color'; tc.className = 'fc-color'; tc.title = '文字顏色';
+          tc.value = it.color || rgbToHex(getComputedStyle(document.body).getPropertyValue('--text-main')) || '#2f2a24';
+          tc.addEventListener('pointerdown', (e) => e.stopPropagation());
+          tc.addEventListener('input', () => { it.color = tc.value; const d = stage.querySelector(`.f-item[data-fid="${it.id}"]`); if (d) d.style.color = tc.value; });
+          tc.addEventListener('change', () => { pushHistory(); it.color = tc.value; renderFloats(); });
+          r2.appendChild(tc);
+          mkBtn(r2, '💧', '吸取版面顏色作為文字色', () => pickColorFor(it.id, 'color'));
+
+          mkSep(r2);
+          mkLbl(r2, '框線');
+          const bStyle = document.createElement('select');
+          bStyle.className = 'fc-sel';
+          [['none', '無框線'], ['solid', '實線'], ['dashed', '虛線'], ['dotted', '點線'], ['double', '雙線']].forEach(([v, t]) => {
+            const o = document.createElement('option'); o.value = v; o.textContent = t;
+            if (it.borderStyle === v) o.selected = true;
+            bStyle.appendChild(o);
+          });
+          bStyle.addEventListener('pointerdown', (e) => e.stopPropagation());
+          bStyle.addEventListener('change', () => {
+            pushHistory();
+            it.borderStyle = bStyle.value;
+            if (it.borderStyle !== 'none' && !it.borderWidth) it.borderWidth = 2;
+            if (it.borderStyle === 'none') it.borderWidth = 0;
+            renderFloats();
+          });
+          r2.appendChild(bStyle);
+
+          const bWidth = document.createElement('select');
+          bWidth.className = 'fc-sel';
+          [0, 1, 2, 3, 4, 6, 8].forEach((px) => {
+            const o = document.createElement('option'); o.value = String(px); o.textContent = px + 'px';
+            if (it.borderWidth === px) o.selected = true;
+            bWidth.appendChild(o);
+          });
+          bWidth.addEventListener('pointerdown', (e) => e.stopPropagation());
+          bWidth.addEventListener('change', () => {
+            pushHistory();
+            const px = Number(bWidth.value);
+            it.borderWidth = px;
+            if (px === 0) it.borderStyle = 'none';
+            else if (it.borderStyle === 'none') it.borderStyle = 'solid';
+            renderFloats();
+          });
+          r2.appendChild(bWidth);
+
+          const bc = document.createElement('input');
+          bc.type = 'color'; bc.className = 'fc-color'; bc.title = '框線色';
+          bc.value = it.borderColor || '#4A3728';
+          bc.addEventListener('pointerdown', (e) => e.stopPropagation());
+          bc.addEventListener('input', () => {
+            it.borderColor = bc.value;
+            if (it.borderStyle === 'none' || !it.borderWidth) { it.borderStyle = 'solid'; it.borderWidth = 2; }
+            const d = stage.querySelector(`.f-item[data-fid="${it.id}"]`); if (d) applyTextBoxStyle(d, it);
+          });
+          bc.addEventListener('change', () => { pushHistory(); it.borderColor = bc.value; renderFloats(); });
+          r2.appendChild(bc);
+          mkBtn(r2, '💧', '吸取版面顏色作為框線色', () => pickColorFor(it.id, 'borderColor'));
+
+          mkSep(r2);
+          mkLbl(r2, '底色');
+          const bgc = document.createElement('input');
+          bgc.type = 'color'; bgc.className = 'fc-color'; bgc.title = '底色';
+          bgc.value = (it.bgColor && it.bgColor !== 'transparent') ? it.bgColor : '#fffdf8';
+          bgc.addEventListener('pointerdown', (e) => e.stopPropagation());
+          bgc.addEventListener('input', () => {
+            it.bgColor = bgc.value;
+            const d = stage.querySelector(`.f-item[data-fid="${it.id}"]`); if (d) applyTextBoxStyle(d, it);
+          });
+          bgc.addEventListener('change', () => { pushHistory(); it.bgColor = bgc.value; renderFloats(); });
+          r2.appendChild(bgc);
+          mkBtn(r2, '💧', '吸取版面顏色作為底色', () => pickColorFor(it.id, 'bgColor'));
+          mkBtn(r2, '🚫 無底色', '透明底色', () => { pushHistory(); it.bgColor = 'transparent'; renderFloats(); });
+
+          const op = document.createElement('select');
+          op.className = 'fc-sel'; op.title = '底色透明度';
+          [[1, '100%'], [0.85, '85%'], [0.6, '60%'], [0.35, '35%']].forEach(([v, t]) => {
+            const o = document.createElement('option'); o.value = String(v); o.textContent = t;
+            if (Math.abs((it.bgOpacity ?? 1) - v) < 0.05) o.selected = true;
+            op.appendChild(o);
+          });
+          op.addEventListener('pointerdown', (e) => e.stopPropagation());
+          op.addEventListener('change', () => { pushHistory(); it.bgOpacity = Number(op.value); renderFloats(); });
+          r2.appendChild(op);
+
+          mkSep(r2);
+          mkBtn(r2, '↺ 自動高度', '恢復自動貼合文字高度', () => {
+            pushHistory();
+            it.height = null;
+            renderFloats();
+          }, '', typeof it.height !== 'number');
+        }
+      }
+
+      /* =========================================================
+         5.5 舞台版面吸管取色器
+         ========================================================= */
+      async function pickColorFor(itemId, prop) {
+        if (window.EyeDropper) {
+          try {
+            const ed = new window.EyeDropper();
+            const res = await ed.open();
+            if (res && res.sRGBHex) {
+              applyPickedColor(itemId, prop, res.sRGBHex.toUpperCase());
+              return;
+            }
+          } catch { return; }
+        }
+        startFallbackEyedropper(itemId, prop);
+      }
+
+      function applyPickedColor(itemId, prop, hex) {
+        const it = (curSlide().floatingImages || []).find((x) => x.id === itemId);
+        if (!it) return;
+        pushHistory();
+        it[prop] = hex;
+        if (prop === 'borderColor' && (it.borderStyle === 'none' || !it.borderWidth)) {
+          it.borderStyle = 'solid';
+          it.borderWidth = 2;
+        }
+        renderFloats();
+        toast(`已套用吸取顏色 ${hex}`);
+      }
+
+      function buildStageSnapshot() {
+        const sr = stage.getBoundingClientRect();
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(sr.width));
+        c.height = Math.max(1, Math.round(sr.height));
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.fillStyle = getComputedStyle(stage).backgroundColor || '#fffdf8';
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        const drawImg = (img, contain) => {
+          if (!img.complete || !img.naturalWidth) return;
+          const r = img.getBoundingClientRect();
+          let dw = r.width, dh = r.height, ox = 0, oy = 0;
+          if (contain) {
+            const ir = img.naturalWidth / img.naturalHeight, br = r.width / r.height;
+            if (ir > br) { dh = r.width / ir; oy = (r.height - dh) / 2; }
+            else { dw = r.height * ir; ox = (r.width - dw) / 2; }
+          }
+          try { ctx.drawImage(img, r.left - sr.left + ox, r.top - sr.top + oy, dw, dh); } catch {}
+        };
+
+        layerBelow.querySelectorAll('img').forEach((im) => drawImg(im, false));
+        viewport.querySelectorAll('.bullet-li, .s-badge, .link-chip, .s-media-col').forEach((el) => {
+          const bg = getComputedStyle(el).backgroundColor;
+          if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
+            const r = el.getBoundingClientRect();
+            ctx.fillStyle = bg;
+            ctx.fillRect(r.left - sr.left, r.top - sr.top, r.width, r.height);
+          }
+        });
+        viewport.querySelectorAll('img').forEach((im) => drawImg(im, true));
+        layerAbove.querySelectorAll('img').forEach((im) => drawImg(im, false));
+        return { c, ctx, sr };
+      }
+
+      function startFallbackEyedropper(itemId, prop) {
+        stopFallbackEyedropper();
+        const snap = buildStageSnapshot();
+        eyeState = { itemId, prop, ...snap };
+        document.body.classList.add('eyedropper-on');
+        $('eyedropper-badge').classList.add('visible');
+        toast('💧 請點擊舞台任意位置吸取顏色（按 Esc 取消）');
+      }
+
+      function stopFallbackEyedropper() {
+        if (!eyeState) return;
+        eyeState = null;
+        document.body.classList.remove('eyedropper-on');
+        $('eyedropper-badge').classList.remove('visible');
+      }
+
+      function sampleEye(cx, cy) {
+        const { c, ctx, sr } = eyeState;
+        const x = Math.round(cx - sr.left), y = Math.round(cy - sr.top);
+        if (x >= 0 && y >= 0 && x < c.width && y < c.height) {
+          const d = ctx.getImageData(x, y, 1, 1).data;
+          if (d[3] > 0) {
+            const h = (n) => n.toString(16).padStart(2, '0').toUpperCase();
+            return '#' + h(d[0]) + h(d[1]) + h(d[2]);
+          }
+        }
+        return rgbToHex(getComputedStyle(stage).backgroundColor) || '#FFFDF8';
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (!eyeState) return;
+        const hex = sampleEye(e.clientX, e.clientY);
+        const b = $('eyedropper-badge');
+        b.style.left = e.clientX + 'px'; b.style.top = e.clientY + 'px';
+        $('eyedropper-dot').style.background = hex;
+        $('eyedropper-hex').textContent = hex;
+      }, true);
+
+      window.addEventListener('pointerdown', (e) => {
+        if (!eyeState) return;
+        e.preventDefault(); e.stopPropagation();
+        const hex = sampleEye(e.clientX, e.clientY);
+        const { itemId, prop } = eyeState;
+        stopFallbackEyedropper();
+        applyPickedColor(itemId, prop, hex);
+      }, true);
+
+      function reorderFloat(id, dir) {
+        const list = curSlide().floatingImages || [];
+        const sorted = [...list].sort((a, b) => (a.zIndex || 0) - (b.zIndex || 0));
+        const idx = sorted.findIndex((x) => x.id === id);
+        if (idx < 0) return;
+        pushHistory();
+        const [t] = sorted.splice(idx, 1);
+        if (dir === 'top') sorted.push(t);
+        else if (dir === 'bottom') sorted.unshift(t);
+        else if (dir === 'up') sorted.splice(Math.min(sorted.length, idx + 1), 0, t);
+        else if (dir === 'down') sorted.splice(Math.max(0, idx - 1), 0, t);
+        sorted.forEach((x, i) => { x.zIndex = i + 1; });
+        renderFloats(); renderLayerPanel();
+      }
+
+      function toggleLayerGroup(id) {
+        const it = (curSlide().floatingImages || []).find((x) => x.id === id);
+        if (!it) return;
+        pushHistory();
+        it.layerGroup = it.layerGroup === 'above' ? 'below' : 'above';
+        renderFloats(); renderLayerPanel();
+      }
+
+      function deleteFloat(id) {
+        pushHistory();
+        curSlide().floatingImages = (curSlide().floatingImages || []).filter((x) => x.id !== id);
+        if (selFloatId === id) selFloatId = null;
+        if (editTextId === id) editTextId = null;
+        renderFloats(); renderLayerPanel();
+      }
+
+      function openFloatLinkModal(id) {
+        const it = (curSlide().floatingImages || []).find((x) => x.id === id);
+        if (!it) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'field';
+        wrap.innerHTML = `
+          <label for="float-link-url">連結網址（未輸入 https:// 時將自動補齊）</label>
+          <input type="text" id="float-link-url" class="txt-in" placeholder="https://example.com" />
+        `;
+        const inp = wrap.querySelector('#float-link-url');
+        inp.value = it.linkUrl || '';
+
+        const saveLink = () => {
+          const val = normalizeUrl(inp.value);
+          if (!val) { toast('請輸入有效網址，或點擊「移除連結」'); return; }
+          pushHistory();
+          it.linkUrl = val;
+          closeModal();
+          renderFloats();
+          renderLayerPanel();
+          toast('🔗 已儲存浮動物件連結');
+        };
+
+        const btns = [{ label: '取消', fn: closeModal }];
+        if (it.linkUrl) {
+          btns.push({
+            label: '🗑️ 移除連結', cls: 'danger',
+            fn: () => { pushHistory(); it.linkUrl = ''; closeModal(); renderFloats(); renderLayerPanel(); toast('已移除連結'); }
+          });
+        }
+        btns.push({ label: '💾 儲存連結', cls: 'primary', fn: saveLink });
+
+        openModal('🔗 設定浮動物件連結', wrap, btns);
+        setTimeout(() => {
+          inp.focus(); inp.select();
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveLink(); });
+        }, 50);
+      }
+
+      function dragFloat(e, it) {
+        const sr = stage.getBoundingClientRect();
+        const sx = e.clientX, sy = e.clientY, ox = it.x, oy = it.y;
+        let moved = false;
+        const onMove = (ev) => {
+          if (!moved && (Math.abs(ev.clientX - sx) > 3 || Math.abs(ev.clientY - sy) > 3)) { pushHistory(); moved = true; }
+          if (moved) {
+            it.x = Math.max(-10, Math.min(95, ox + ((ev.clientX - sx) / sr.width) * 100));
+            it.y = Math.max(-10, Math.min(95, oy + ((ev.clientY - sy) / sr.height) * 100));
+            const d = stage.querySelector(`.f-item[data-fid="${it.id}"]`);
+            if (d) { d.style.left = it.x + '%'; d.style.top = it.y + '%'; }
+            const readout = $('prop-size-readout');
+            if (readout) readout.textContent = formatFloatSize(it);
+            const ir = d ? d.getBoundingClientRect() : null;
+            if (ir) {
+              selOverlay.style.left = (ir.left - sr.left) + 'px';
+              selOverlay.style.top = (ir.top - sr.top) + 'px';
+            }
+          }
+        };
+        const onUp = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          if (moved) updateSelectionBox();
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      }
+
+      selOverlay.addEventListener('pointerdown', (e) => {
+        const handleEl = e.target.closest('.f-handle');
+        if (!handleEl || !isEdit || !selFloatId) return;
+        e.stopPropagation();
+        const dir = handleEl.dataset.handle;
+        const it = (curSlide().floatingImages || []).find((x) => x.id === selFloatId);
+        const dom = stage.querySelector(`.f-item[data-fid="${selFloatId}"]`);
+        if (!it || !dom) return;
+
+        const sr = stage.getBoundingClientRect();
+        const dr = dom.getBoundingClientRect();
+        const sx = e.clientX, sy = e.clientY;
+        const ox = it.x, ow = it.width;
+        const oh = typeof it.height === 'number' ? it.height : (dr.height / sr.height) * 100;
+        let resized = false;
+
+        const onMove = (ev) => {
+          const dxPct = ((ev.clientX - sx) / sr.width) * 100;
+          const dyPct = ((ev.clientY - sy) / sr.height) * 100;
+          if (!resized && (Math.abs(ev.clientX - sx) > 2 || Math.abs(ev.clientY - sy) > 2)) { pushHistory(); resized = true; }
+          if (!resized) return;
+
+          if (dir === 'e' || dir === 'se') {
+            it.width = Math.max(8, Math.min(100, ow + dxPct));
+            dom.style.width = it.width + '%';
+          } else if (dir === 'w') {
+            const newW = Math.max(8, Math.min(100, ow - dxPct));
+            it.width = newW;
+            it.x = Math.max(-10, Math.min(95, ox + (ow - newW)));
+            dom.style.width = it.width + '%';
+            dom.style.left = it.x + '%';
+          }
+
+          if ((it.objType === 'text' || it.objType === 'video') && (dir === 's' || dir === 'se')) {
+            it.height = Math.max(10, Math.min(100, oh + dyPct));
+            dom.style.height = it.height + '%';
+          }
+
+          const ir = dom.getBoundingClientRect();
+          selOverlay.style.left = (ir.left - sr.left) + 'px';
+          selOverlay.style.top = (ir.top - sr.top) + 'px';
+          selOverlay.style.width = ir.width + 'px';
+          selOverlay.style.height = ir.height + 'px';
+
+          const readout = $('prop-size-readout');
+          if (readout) readout.textContent = formatFloatSize(it);
+        };
+
+        const onUp = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          if (resized) updateSelectionBox();
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      });
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (!isEdit) return;
+        if (!e.target.closest('.f-item') && !e.target.closest('#floating-selection-overlay')) clearSelection();
+      });
+
+      function renderLayerPanel() {
+        const items = [...(curSlide().floatingImages || [])].sort((a, b) => (b.zIndex || 0) - (a.zIndex || 0));
+        lpList.innerHTML = '';
+        if (!items.length) {
+          lpList.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:14px;font-size:12.5px;">本頁尚無浮動物件</div>';
+          return;
+        }
+        items.forEach((it) => {
+          normalizeFloat(it, 0);
+          const row = document.createElement('div');
+          row.className = 'lp-item' + (selFloatId === it.id ? ' selected' : '');
+          if (it.objType === 'image') {
+            const im = document.createElement('img'); im.className = 'lp-thumb'; im.src = it.src; row.appendChild(im);
+          } else {
+            const ic = document.createElement('div'); ic.className = 'lp-thumb'; ic.textContent = it.objType === 'video' ? '🎬' : '📝'; row.appendChild(ic);
+          }
+          const info = document.createElement('div');
+          info.style.cssText = 'flex:1;min-width:0;';
+          const titleTxt = it.objType === 'text'
+            ? (stripTags(it.html) || '(空白文字)')
+            : (it.objType === 'video' ? (it.title || '雲端影片') : (it.name || '浮動圖片'));
+          const linkPrefix = it.linkUrl ? '🔗 ' : '';
+          info.innerHTML = `<div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${linkPrefix}${titleTxt}</div><div style="font-size:11px;color:var(--text-muted);">${it.layerGroup === 'above' ? '上層' : '底層'} · z:${it.zIndex}</div>`;
+          row.appendChild(info);
+
+          const del = document.createElement('button');
+          del.className = 'fc-btn danger'; del.textContent = '🗑️';
+          del.addEventListener('click', (e) => { e.stopPropagation(); deleteFloat(it.id); });
+          row.appendChild(del);
+
+          row.addEventListener('click', () => selectFloat(it.id));
+          lpList.appendChild(row);
+        });
+      }
+
+      /* =========================================================
+         6. 教師工具列功能綁定（含自然排序匯入圖片）
+         ========================================================= */
+      function updatePassThrough() {
+        const on = isEdit && (passThrough || altDown);
+        document.body.classList.toggle('pass-through', on);
+        $('btn-pass-through').classList.toggle('active', passThrough);
+      }
+
+      $('theme-select').addEventListener('change', (e) => { pushHistory(); applyTheme(e.target.value); });
+      $('btn-undo').addEventListener('click', doUndo);
+      $('btn-redo').addEventListener('click', doRedo);
+      $('btn-pass-through').addEventListener('click', () => { passThrough = !passThrough; updatePassThrough(); });
+      $('btn-layers').addEventListener('click', () => { lpEl.classList.toggle('open'); renderLayerPanel(); });
+      $('btn-close-lp').addEventListener('click', () => lpEl.classList.remove('open'));
+
+      $('btn-add-slide').addEventListener('click', () => {
+        pushHistory();
+        appState.slides.splice(curIdx + 1, 0, {
+          id: uid('s'), title: '新投影片標題', subtitle: '副標題說明',
+          layout: 'text', mediaUrl: '', bullets: ['點此輸入重點，可用 [[關鍵字]] 建立互動挖空。'], links: [], floatingImages: []
+        });
+        curIdx++; selFloatId = null; renderSlide();
+      });
+
+      $('btn-del-slide').addEventListener('click', () => {
+        if (appState.slides.length <= 1) { toast('至少須保留 1 頁'); return; }
+        openModal('刪除投影片', '確定要刪除此投影片嗎？（可用復原還原）', [
+          { label: '取消', fn: closeModal },
+          { label: '確認刪除', cls: 'danger', fn: () => { pushHistory(); appState.slides.splice(curIdx, 1); if (curIdx >= appState.slides.length) curIdx = appState.slides.length - 1; selFloatId = null; closeModal(); renderSlide(); } }
+        ]);
+      });
+
+      $('btn-move-prev').addEventListener('click', () => {
+        if (curIdx <= 0) return;
+        pushHistory();
+        const [s] = appState.slides.splice(curIdx, 1);
+        appState.slides.splice(--curIdx, 0, s);
+        renderSlide();
+      });
+      $('btn-move-next').addEventListener('click', () => {
+        if (curIdx >= appState.slides.length - 1) return;
+        pushHistory();
+        const [s] = appState.slides.splice(curIdx, 1);
+        appState.slides.splice(++curIdx, 0, s);
+        renderSlide();
+      });
+      $('btn-add-bullet').addEventListener('click', () => {
+        if (curSlide().layout === 'full-image') { toast('滿版純圖頁不顯示文字重點'); return; }
+        pushHistory(); curSlide().bullets.push('新重點內容'); renderSlide();
+      });
+
+      $('btn-insert-ftxt').addEventListener('click', () => {
+        const s = curSlide();
+        pushHistory();
+        const maxZ = (s.floatingImages || []).reduce((m, x) => Math.max(m, x.zIndex || 0), 0);
+        const item = {
+          id: uid('ft'), objType: 'text', html: '雙擊編輯浮動文字',
+          x: 32, y: 40, width: 36, height: null, fontSize: 28, color: '',
+          borderStyle: 'none', borderWidth: 0, borderColor: '#4A3728',
+          bgColor: 'transparent', bgOpacity: 1, linkUrl: '', layerGroup: 'above', zIndex: maxZ + 1
+        };
+        s.floatingImages.push(item);
+        renderFloats(); renderLayerPanel(); selectFloat(item.id);
+      });
+
+      // 插入 Google 雲端硬碟影片彈窗
+      function openInsertVideoModal() {
+        const w = document.createElement('div');
+        w.style.cssText = 'display:flex;flex-direction:column;gap:12px;';
+        w.innerHTML = `
+          <div style="font-size:13px;line-height:1.55;padding:10px 12px;border-radius:10px;background:var(--accent-soft);color:var(--text-main);border:1px solid var(--accent);">
+            💡 請先在 Google 雲端硬碟將影片共用權限設為「<b>知道連結的任何人（檢視者）</b>」，學生即可在簡報內<b>零廣告</b>直接播放。
+          </div>
+          <div class="field">
+            <label for="vid-url-in">Google 雲端硬碟影片分享連結（或檔案 ID）</label>
+            <input type="text" id="vid-url-in" class="txt-in" placeholder="https://drive.google.com/file/d/xxxxxx/view?usp=sharing" />
+          </div>
+          <div class="field">
+            <label for="vid-title-in">影片標題（選填）</label>
+            <input type="text" id="vid-title-in" class="txt-in" placeholder="教學影片" value="教學影片" />
+          </div>
+        `;
+        const getParsed = () => {
+          const previewUrl = parseDriveVideoUrl($('vid-url-in').value);
+          if (!previewUrl) {
+            toast('❌ 無法辨識 Google 雲端硬碟影片連結，請確認網址格式');
+            return null;
+          }
+          const title = $('vid-title-in').value.trim() || '教學影片';
+          return { previewUrl, title };
+        };
+
+        openModal('🎬 插入 Google 雲端硬碟影片', w, [
+          { label: '取消', fn: closeModal },
+          {
+            label: '🎞️ 插入為浮動影片方塊',
+            fn: () => {
+              const res = getParsed();
+              if (!res) return;
+              const s = curSlide();
+              pushHistory();
+              const maxZ = (s.floatingImages || []).reduce((m, x) => Math.max(m, x.zIndex || 0), 0);
+              const item = {
+                id: uid('fv'), objType: 'video', title: res.title, videoUrl: res.previewUrl,
+                x: 22, y: 22, width: 56, height: 56, linkUrl: '', layerGroup: 'above', zIndex: maxZ + 1
+              };
+              s.floatingImages.push(item);
+              closeModal();
+              renderFloats(); renderLayerPanel(); selectFloat(item.id);
+              toast('🎞️ 已插入浮動影片方塊');
+            }
+          },
+          {
+            label: '📺 建立為獨立滿版影片頁', cls: 'primary',
+            fn: () => {
+              const res = getParsed();
+              if (!res) return;
+              pushHistory();
+              appState.slides.splice(curIdx + 1, 0, {
+                id: uid('s'), title: res.title, subtitle: '點擊播放鈕即可零廣告觀看教學影片',
+                layout: 'video', mediaUrl: '', videoUrl: res.previewUrl, bullets: [], links: [], floatingImages: []
+              });
+              curIdx++; selFloatId = null;
+              closeModal(); renderSlide();
+              toast('📺 已建立獨立滿版影片頁');
+            }
+          }
+        ]);
+        setTimeout(() => $('vid-url-in')?.focus(), 50);
+      }
+
+      function openEditVideoFloatModal(id) {
+        const it = (curSlide().floatingImages || []).find((x) => x.id === id);
+        if (!it) return;
+        const w = document.createElement('div');
+        w.style.cssText = 'display:flex;flex-direction:column;gap:10px;';
+        w.innerHTML = `
+          <div class="field"><label>Google 雲端硬碟影片連結</label><input type="text" id="ev-url" class="txt-in" /></div>
+          <div class="field"><label>影片標題</label><input type="text" id="ev-title" class="txt-in" /></div>
+        `;
+        w.querySelector('#ev-url').value = it.videoUrl || '';
+        w.querySelector('#ev-title').value = it.title || '教學影片';
+        openModal('🎬 更換浮動影片網址', w, [
+          { label: '取消', fn: closeModal },
+          {
+            label: '💾 儲存更新', cls: 'primary',
+            fn: () => {
+              const previewUrl = parseDriveVideoUrl($('ev-url').value);
+              if (!previewUrl) { toast('❌ 無法辨識 Google 雲端硬碟影片連結'); return; }
+              pushHistory();
+              it.videoUrl = previewUrl;
+              it.title = $('ev-title').value.trim() || '教學影片';
+              closeModal(); renderFloats(); renderLayerPanel();
+              toast('已更新浮動影片');
+            }
+          }
+        ]);
+      }
+
+      $('btn-insert-video').addEventListener('click', openInsertVideoModal);
+
+      // 匯出 JSON 簡報檔（不含密碼，方便跨章節備份與共用）
+      $('btn-export-json').addEventListener('click', () => {
+        try {
+          syncActiveEditsToState();
+          saveDrawing();
+          const payload = {
+            version: 1,
+            theme: appState.theme,
+            quizSettings: appState.quizSettings,
+            slides: appState.slides,
+            drawings: appState.drawings
+          };
+          const jsonStr = JSON.stringify(payload, null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+          const now = new Date();
+          const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `互動教學簡報_${ymd}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1200);
+          toast(`📤 已匯出 JSON 簡報檔（共 ${appState.slides.length} 頁）`);
+        } catch (err) {
+          toast('❌ 匯出 JSON 失敗：' + err.message);
+        }
+      });
+
+      // 匯入 JSON 簡報檔（相容完整物件與純投影片陣列，自動補齊欄位）
+      function normalizeImportedSlide(raw, idx) {
+        const s = raw && typeof raw === 'object' ? raw : {};
+        const layout = s.layout || s.type || 'text';
+        const bullets = Array.isArray(s.bullets) ? s.bullets : (Array.isArray(s.points) ? s.points : []);
+        const videoUrl = s.videoUrl ? (parseDriveVideoUrl(s.videoUrl) || s.videoUrl) : '';
+        const floats = Array.isArray(s.floatingImages) ? s.floatingImages.map((f, i) => normalizeFloat(clone(f), i)) : [];
+        return {
+          id: s.id || uid('s' + idx),
+          title: typeof s.title === 'string' ? s.title : `第 ${idx + 1} 頁`,
+          subtitle: typeof s.subtitle === 'string' ? s.subtitle : (typeof s.footer === 'string' ? s.footer : ''),
+          layout: ['text', 'split', 'full-image', 'video'].includes(layout) ? layout : 'text',
+          mediaUrl: typeof s.mediaUrl === 'string' ? s.mediaUrl : '',
+          videoUrl,
+          bullets: bullets.map((b) => String(b)),
+          links: Array.isArray(s.links) ? s.links.map((l) => ({ label: String(l.label || l.url || '連結'), url: String(l.url || '') })) : [],
+          floatingImages: floats
+        };
+      }
+
+      $('btn-import-json').addEventListener('click', () => { $('in-json').value = ''; $('in-json').click(); });
+      $('in-json').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const parsed = JSON.parse(String(r.result || ''));
+            let rawSlides = null;
+            let importedTheme = null;
+            let importedQuiz = null;
+            let importedDrawings = null;
+
+            if (Array.isArray(parsed)) {
+              rawSlides = parsed;
+            } else if (parsed && Array.isArray(parsed.slides)) {
+              rawSlides = parsed.slides;
+              if (typeof parsed.theme === 'string') importedTheme = parsed.theme;
+              if (parsed.quizSettings && typeof parsed.quizSettings === 'object') importedQuiz = parsed.quizSettings;
+              if (parsed.drawings && typeof parsed.drawings === 'object') importedDrawings = parsed.drawings;
+            }
+
+            if (!rawSlides || rawSlides.length === 0) {
+              toast('❌ JSON 檔案內找不到有效的投影片資料');
+              return;
+            }
+
+            const slides = rawSlides.map((s, i) => normalizeImportedSlide(s, i));
+            openModal('📥 匯入 JSON 簡報檔', `已成功讀取「${f.name}」，共包含 ${slides.length} 頁投影片。請選擇匯入方式：`, [
+              { label: '取消', fn: closeModal },
+              {
+                label: '➕ 附加到簡報後方',
+                fn: () => {
+                  pushHistory();
+                  slides.forEach((s) => { s.id = uid('s'); appState.slides.push(s); });
+                  closeModal(); renderSlide();
+                  toast(`➕ 已附加 ${slides.length} 頁投影片到簡報後方`);
+                }
+              },
+              {
+                label: '🔄 取代現有簡報', cls: 'primary',
+                fn: () => {
+                  pushHistory();
+                  appState.slides = slides;
+                  if (importedTheme) applyTheme(importedTheme);
+                  if (importedQuiz) appState.quizSettings = Object.assign({ show: true, label: '📝 隨堂測驗', url: '' }, importedQuiz);
+                  appState.drawings = importedDrawings ? clone(importedDrawings) : {};
+                  curIdx = 0; selFloatId = null; editTextId = null;
+                  closeModal(); renderSlide();
+                  toast(`🔄 已切換為匯入的簡報（共 ${slides.length} 頁）`);
+                }
+              }
+            ]);
+          } catch (err) {
+            toast('❌ JSON 解析失敗，請確認檔案格式正確');
+          }
+        };
+        r.readAsText(f, 'utf-8');
+      });
+
+      $('btn-insert-fimg').addEventListener('click', () => { $('in-fimg').value = ''; $('in-fimg').click(); });
+      $('in-fimg').addEventListener('change', (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const s = curSlide();
+          pushHistory();
+          const maxZ = (s.floatingImages || []).reduce((m, x) => Math.max(m, x.zIndex || 0), 0);
+          const item = { id: uid('fi'), objType: 'image', name: f.name, src: r.result, x: 35, y: 25, width: 30, linkUrl: '', layerGroup: 'above', zIndex: maxZ + 1 };
+          s.floatingImages.push(item);
+          renderFloats(); renderLayerPanel(); selectFloat(item.id);
+        };
+        r.readAsDataURL(f);
+      });
+
+      $('btn-import-imgs').addEventListener('click', () => { $('in-slides').value = ''; $('in-slides').click(); });
+      $('in-slides').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+        if (!files.length) return;
+        Promise.all(files.map((f) => new Promise((res) => {
+          const r = new FileReader();
+          r.onload = () => res({ name: f.name.replace(/\.[^.]+$/, ''), url: r.result });
+          r.readAsDataURL(f);
+        }))).then((imgs) => {
+          const btns = [{ label: '取消', fn: closeModal }];
+          if (imgs.length === 1) {
+            btns.push({
+              label: '設為本頁配圖（圖文並排）',
+              fn: () => { pushHistory(); curSlide().layout = 'split'; curSlide().mediaUrl = imgs[0].url; closeModal(); renderSlide(); toast('已設為圖文並排'); }
+            });
+            btns.push({
+              label: '設為本頁滿版純圖',
+              fn: () => { pushHistory(); curSlide().layout = 'full-image'; curSlide().mediaUrl = imgs[0].url; closeModal(); renderSlide(); toast('已設為滿版純圖'); }
+            });
+          }
+          btns.push({
+            label: '附加到簡報後方', cls: 'primary',
+            fn: () => {
+              pushHistory();
+              imgs.forEach((im) => appState.slides.push({ id: uid('s'), title: im.name, subtitle: '', layout: 'full-image', mediaUrl: im.url, bullets: [], links: [], floatingImages: [] }));
+              closeModal(); renderSlide(); toast(`已附加 ${imgs.length} 張圖片投影片`);
+            }
+          });
+          btns.push({
+            label: '取代現有簡報（建立純圖簡報）', cls: 'danger',
+            fn: () => {
+              pushHistory();
+              appState.slides = imgs.map((im) => ({ id: uid('s'), title: im.name, subtitle: '', layout: 'full-image', mediaUrl: im.url, bullets: [], links: [], floatingImages: [] }));
+              curIdx = 0; selFloatId = null; closeModal(); renderSlide(); toast(`已取代為 ${imgs.length} 張圖片投影片`);
+            }
+          });
+          openModal('📷 匯入圖片投影片', `已選擇 ${imgs.length} 張圖片（已依檔名自然排序），請選擇匯入方式：`, btns);
+        });
+      });
+
+      document.querySelectorAll('#inline-colors .swatch').forEach((b) => {
+        b.addEventListener('mousedown', (e) => e.preventDefault());
+        b.addEventListener('click', () => document.execCommand('foreColor', false, b.dataset.c));
+      });
+      $('inline-custom-color').addEventListener('input', (e) => document.execCommand('foreColor', false, e.target.value));
+      $('inline-size').addEventListener('change', (e) => { if (e.target.value) { document.execCommand('fontSize', false, e.target.value); e.target.value = ''; } });
+      ['fmt-b', 'fmt-u', 'fmt-clr', 'fmt-cloze'].forEach((id) => $(id).addEventListener('mousedown', (e) => e.preventDefault()));
+      $('fmt-b').addEventListener('click', () => document.execCommand('bold', false, null));
+      $('fmt-u').addEventListener('click', () => document.execCommand('underline', false, null));
+      $('fmt-clr').addEventListener('click', () => document.execCommand('removeFormat', false, null));
+      $('fmt-cloze').addEventListener('click', () => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) { toast('請先反白選取文字'); return; }
+        const txt = sel.toString();
+        const toggled = (txt.startsWith('[[') && txt.endsWith(']]')) ? txt.slice(2, -2) : `[[${txt}]]`;
+        document.execCommand('insertText', false, toggled);
+      });
+
+      $('btn-manage-links').addEventListener('click', () => {
+        const s = curSlide();
+        pushHistory();
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;';
+        const list = document.createElement('div');
+        list.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
+        const draw = () => {
+          list.innerHTML = '';
+          s.links.forEach((l, i) => {
+            const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:6px;';
+            const a = document.createElement('input'); a.className = 'txt-in'; a.style.flex = '1'; a.placeholder = '按鈕文字'; a.value = l.label; a.oninput = () => l.label = a.value;
+            const u = document.createElement('input'); u.className = 'txt-in'; u.style.flex = '1.4'; u.placeholder = 'https://...'; u.value = l.url; u.oninput = () => l.url = u.value;
+            const d = document.createElement('button'); d.className = 'btn danger'; d.textContent = '🗑️'; d.onclick = () => { s.links.splice(i, 1); draw(); };
+            row.append(a, u, d); list.appendChild(row);
+          });
+        };
+        const add = document.createElement('button'); add.className = 'btn'; add.textContent = '＋ 新增連結'; add.onclick = () => { s.links.push({ label: '外部資源', url: 'https://' }); draw(); };
+        draw(); wrap.append(list, add);
+        openModal('🔗 管理本頁連結按鈕', wrap, [{ label: '完成', cls: 'primary', fn: () => { closeModal(); renderSlide(); } }]);
+      });
+
+      $('btn-quiz-cfg').addEventListener('click', () => {
+        const q = appState.quizSettings;
+        const w = document.createElement('div');
+        w.innerHTML = `
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="qc-show" ${q.show ? 'checked' : ''} /> 顯示底部測驗按鈕
+          </label>
+          <div class="field"><label>按鈕名稱</label><input id="qc-lbl" class="txt-in" value="${q.label || '📝 隨堂測驗'}" /></div>
+          <div class="field"><label>外部測驗網址（留空則開啟內建 4 題創用 CC 測驗）</label><input id="qc-url" class="txt-in" placeholder="https://..." value="${q.url || ''}" /></div>
+        `;
+        openModal('📝 測驗設定', w, [
+          { label: '取消', fn: closeModal },
+          { label: '儲存', cls: 'primary', fn: () => { pushHistory(); q.show = $('qc-show').checked; q.label = $('qc-lbl').value.trim() || '📝 隨堂測驗'; q.url = $('qc-url').value.trim(); closeModal(); renderSlide(); toast('已更新測驗設定'); } }
+        ]);
+      });
+
+      /* =========================================================
+         7. 教師鎖定與密碼驗證（Base64）
+         ========================================================= */
+      function setEditMode(on, silent = false) {
+        isEdit = !!on;
+        document.body.classList.toggle('edit-mode', isEdit);
+        document.body.classList.toggle('present-mode', !isEdit);
+
+        const unlockBtn = $('btn-teacher-unlock');
+        if (unlockBtn) unlockBtn.textContent = isEdit ? '🔓 編輯中' : '🔒 教師編輯';
+        const badge = $('mode-badge');
+        if (badge) badge.textContent = isEdit ? '🔓 教師編輯模式' : '🔒 學生瀏覽模式';
+
+        if (!isEdit) {
+          if (!silent) syncActiveEditsToState();
+          selFloatId = null; editTextId = null; passThrough = false;
+          stopFallbackEyedropper();
+          if (lpEl) lpEl.classList.remove('open');
+          if (propBar) { propBar.classList.remove('visible'); propBar.innerHTML = ''; }
+        } else {
+          setTool('pointer');
+        }
+        updatePassThrough();
+        if (!silent) {
+          renderSlide();
+          requestAnimationFrame(fitStageSize);
+        }
+      }
+
+      function promptTeacherLogin() {
+        if (isEdit) { setEditMode(false); toast('已鎖定返回學生瀏覽模式'); return; }
+        const wrap = document.createElement('div');
+        wrap.className = 'field';
+        wrap.innerHTML = `<label for="pwd-in">請輸入教師密碼解鎖編輯模式</label><input id="pwd-in" type="password" class="txt-in" placeholder="輸入教師密碼..." />`;
+        const inp = wrap.querySelector('#pwd-in');
+        const verify = () => {
+          try {
+            if (btoa(inp.value) === (appState.passwordHash || DEFAULT_PWD_B64)) {
+              closeModal();
+              setEditMode(true);
+              toast('🔓 已進入教師編輯模式');
+            } else {
+              toast('❌ 密碼錯誤，請再試一次');
+              inp.select();
+            }
+          } catch {
+            toast('❌ 密碼格式錯誤');
+          }
+        };
+        openModal('🔒 教師編輯驗證', wrap, [
+          { label: '取消', fn: closeModal },
+          { label: '解鎖', cls: 'primary', fn: verify }
+        ]);
+        setTimeout(() => { inp.focus(); inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') verify(); }); }, 50);
+      }
+
+      $('btn-teacher-unlock').addEventListener('click', promptTeacherLogin);
+      $('btn-lock-mode').addEventListener('click', () => { setEditMode(false); toast('已鎖定返回學生瀏覽模式'); });
+
+      $('btn-chg-pwd').addEventListener('click', () => {
+        const w = document.createElement('div');
+        w.style.cssText = 'display:flex;flex-direction:column;gap:10px;';
+        w.innerHTML = `
+          <div class="field"><label>目前密碼</label><input id="cp-old" type="password" class="txt-in" /></div>
+          <div class="field"><label>新密碼（英數字）</label><input id="cp-new" type="password" class="txt-in" /></div>
+          <div class="field"><label>確認新密碼</label><input id="cp-cfm" type="password" class="txt-in" /></div>
+        `;
+        openModal('🔑 修改教師密碼', w, [
+          { label: '取消', fn: closeModal },
+          {
+            label: '儲存密碼', cls: 'primary',
+            fn: () => {
+              const oldV = $('cp-old').value, newV = $('cp-new').value, cfmV = $('cp-cfm').value;
+              try {
+                if (btoa(oldV) !== (appState.passwordHash || DEFAULT_PWD_B64)) { toast('❌ 目前密碼不正確'); return; }
+                if (!newV || newV.length < 4) { toast('新密碼至少需要 4 個字元'); return; }
+                if (newV !== cfmV) { toast('❌ 兩次輸入的新密碼不一致'); return; }
+                appState.passwordHash = btoa(newV);
+                closeModal();
+                toast('🔑 教師密碼已更新（記得匯出獨立檔保存）');
+              } catch {
+                toast('❌ 密碼僅限使用英數字與常見符號');
+              }
+            }
+          }
+        ]);
+      });
+
+      /* =========================================================
+         8. 筆跡儲存與離線單檔 HTML 匯出
+         ========================================================= */
+      function hasCanvasInk(canvas) {
+        if (!canvas || !canvas.width || !canvas.height) return false;
+        const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+        for (let i = 3; i < data.length; i += 4) {
+          if (data[i] !== 0) return true;
+        }
+        return false;
+      }
+
+      function saveDrawing() {
+        const s = curSlide();
+        if (!s) return;
+        const penHas = hasCanvasInk(penCvs);
+        const hlHas = hasCanvasInk(hlCvs);
+        if (!penHas && !hlHas) {
+          delete appState.drawings[s.id];
+        } else {
+          appState.drawings[s.id] = {
+            pen: penHas ? penCvs.toDataURL() : '',
+            hl: hlHas ? hlCvs.toDataURL() : ''
+          };
+        }
+      }
+
+      function restoreDrawing() {
+        penCvs.getContext('2d').clearRect(0, 0, penCvs.width, penCvs.height);
+        hlCvs.getContext('2d').clearRect(0, 0, hlCvs.width, hlCvs.height);
+        const d = appState.drawings && appState.drawings[curSlide()?.id];
+        if (!d) return;
+        if (d.pen) { const im = new Image(); im.onload = () => penCvs.getContext('2d').drawImage(im, 0, 0, penCvs.width, penCvs.height); im.src = d.pen; }
+        if (d.hl) { const im = new Image(); im.onload = () => hlCvs.getContext('2d').drawImage(im, 0, 0, hlCvs.width, hlCvs.height); im.src = d.hl; }
+      }
+
+      $('btn-export-html').addEventListener('click', () => {
+        try {
+          syncActiveEditsToState();
+          saveDrawing();
+
+          const safeJson = JSON.stringify(appState)
+            .replace(/</g, '\\u003c')
+            .replace(/>/g, '\\u003e')
+            .replace(/&/g, '\\u0026')
+            .replace(/\u2028/g, '\\u2028')
+            .replace(/\u2029/g, '\\u2029');
+
+          const verified = JSON.parse(safeJson);
+          if (!verified || !Array.isArray(verified.slides) || verified.slides.length !== appState.slides.length) {
+            toast('❌ 匯出驗證失敗，請重試');
+            return;
+          }
+
+          const docClone = document.documentElement.cloneNode(true);
+          const stateTag = docClone.querySelector('#saved-state');
+          if (!stateTag) { toast('❌ 找不到資料標籤'); return; }
+          stateTag.textContent = safeJson;
+
+          ['#slide-viewport', '#floating-layer-below', '#floating-layer-above', '#toast-container'].forEach((sel) => {
+            const node = docClone.querySelector(sel);
+            if (node) node.innerHTML = '';
+          });
+          const ov = docClone.querySelector('#floating-selection-overlay');
+          if (ov) ov.classList.remove('visible', 'is-image', 'is-editing');
+          const cPropBar = docClone.querySelector('#floating-prop-bar');
+          if (cPropBar) { cPropBar.classList.remove('visible'); cPropBar.innerHTML = ''; }
+
+          const cb = docClone.querySelector('body');
+          cb.className = 'present-mode';
+          cb.setAttribute('data-theme', appState.theme);
+
+          const cUnlock = docClone.querySelector('#btn-teacher-unlock');
+          if (cUnlock) cUnlock.textContent = '🔒 教師編輯';
+          const cBadge = docClone.querySelector('#mode-badge');
+          if (cBadge) cBadge.textContent = '🔒 學生瀏覽模式';
+          const cToolbar = docClone.querySelector('#teacher-toolbar');
+          if (cToolbar) cToolbar.style.display = '';
+          const cClozeBar = docClone.querySelector('#present-cloze-bar');
+          if (cClozeBar) cClozeBar.style.display = '';
+
+          docClone.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+          ['#layer-panel', '#draw-popover'].forEach((sel) => {
+            const el = docClone.querySelector(sel);
+            if (el) el.classList.remove('open');
+          });
+          const cEye = docClone.querySelector('#eyedropper-badge');
+          if (cEye) cEye.classList.remove('visible');
+
+          const htmlOut = '<!DOCTYPE html>\n' + docClone.outerHTML;
+          const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+          const sizeText = blob.size >= 1048576
+            ? `約 ${(blob.size / 1048576).toFixed(1)} MB`
+            : `約 ${Math.max(1, Math.round(blob.size / 1024))} KB`;
+
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = '互動教學簡報網頁.html';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1200);
+
+          toast(`💾 已匯出「互動教學簡報網頁.html」（共 ${appState.slides.length} 頁，${sizeText}）`, 3500);
+        } catch (err) {
+          console.error(err);
+          toast('❌ 匯出過程發生錯誤：' + err.message);
+        }
+      });
+
+      /* =========================================================
+         9. 導覽、智慧滾輪翻頁、總覽、測驗與全螢幕
+         ========================================================= */
+      function goSlide(idx) {
+        if (idx < 0 || idx >= appState.slides.length || idx === curIdx) return;
+        syncActiveEditsToState();
+        saveDrawing();
+        clearSelection();
+        curIdx = idx;
+        renderSlide();
+      }
+
+      $('btn-prev').addEventListener('click', () => goSlide(curIdx - 1));
+      $('btn-next').addEventListener('click', () => goSlide(curIdx + 1));
+
+      window.addEventListener('wheel', (e) => {
+        if (modalBg.classList.contains('open')) return;
+        if (e.target.closest('#layer-panel')) return;
+        const act = document.activeElement;
+        if (act && (act.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(act.tagName))) return;
+        if (Math.abs(e.deltaY) < 12) return;
+
+        const canScroll = viewport.scrollHeight > viewport.clientHeight + 2;
+        if (canScroll && viewport.contains(e.target)) {
+          const atTop = viewport.scrollTop <= 1;
+          const atBottom = viewport.scrollTop + viewport.clientHeight >= viewport.scrollHeight - 2;
+          if (e.deltaY < 0 && !atTop) return;
+          if (e.deltaY > 0 && !atBottom) return;
+        }
+
+        const now = Date.now();
+        if (now - lastWheelTs < 260) return;
+        lastWheelTs = now;
+        if (e.deltaY > 0) goSlide(curIdx + 1);
+        else goSlide(curIdx - 1);
+      }, { passive: true });
+
+      function openOverview() {
+        const g = document.createElement('div');
+        g.className = 'ov-grid';
+        appState.slides.forEach((s, i) => {
+          const c = document.createElement('div');
+          c.className = 'ov-card' + (i === curIdx ? ' cur' : '');
+          const subPreview = s.layout === 'full-image' ? '🖼️ 滿版圖片' : (s.layout === 'video' ? '🎬 雲端影片' : stripTags(s.subtitle));
+          c.innerHTML = `<div style="font-size:11.5px;font-weight:700;color:var(--accent);">第 ${i + 1} 頁</div><div style="font-weight:800;font-size:14px;">${stripTags(s.title) || '無標題'}</div><div style="font-size:11.5px;color:var(--text-muted);">${subPreview}</div>`;
+          c.onclick = () => { closeModal(); goSlide(i); };
+          g.appendChild(c);
+        });
+        openModal('📑 投影片總覽', g, [{ label: '關閉', fn: closeModal }], true);
+      }
+      $('btn-overview').addEventListener('click', openOverview);
+
+      $('btn-quiz').addEventListener('click', () => {
+        if (appState.quizSettings.url) {
+          window.open(normalizeUrl(appState.quizSettings.url), '_blank', 'noopener,noreferrer');
+          return;
+        }
+        const w = document.createElement('div');
+        w.style.cssText = 'display:flex;flex-direction:column;gap:16px;';
+        BUILTIN_QUIZ.forEach((q, qi) => {
+          const box = document.createElement('div');
+          box.style.cssText = 'display:flex;flex-direction:column;gap:7px;';
+          const t = document.createElement('div'); t.style.fontWeight = '800'; t.textContent = q.q;
+          box.appendChild(t);
+          q.opts.forEach((o, oi) => {
+            const b = document.createElement('button'); b.className = 'quiz-opt'; b.textContent = o;
+            b.onclick = () => {
+              box.querySelectorAll('.quiz-opt').forEach((x) => x.classList.remove('ok', 'no'));
+              b.classList.add(oi === q.ans ? 'ok' : 'no');
+              toast(oi === q.ans ? `第 ${qi + 1} 題答對了！🎉` : `第 ${qi + 1} 題再想想喔！`);
+            };
+            box.appendChild(b);
+          });
+          w.appendChild(box);
+        });
+        openModal('📝 創用 CC 隨堂測驗', w, [{ label: '完成', cls: 'primary', fn: closeModal }]);
+      });
+
+      function toggleFs() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      }
+      $('btn-fs').addEventListener('click', toggleFs);
+      $('btn-collapse-bar').addEventListener('click', () => { document.body.classList.add('bar-collapsed'); requestAnimationFrame(fitStageSize); });
+      $('expand-bar-btn').addEventListener('click', () => { document.body.classList.remove('bar-collapsed'); requestAnimationFrame(fitStageSize); });
+
+      /* =========================================================
+         10. 雙層繪圖（畫筆/螢光筆/橡皮擦）、16:9 舞台縮放與雷射筆
+         ========================================================= */
+      const PEN_PALETTE = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#8b5cf6', '#111827'];
+      const HL_PALETTE = ['#facc15', '#4ade80', '#38bdf8', '#f472b6', '#fb923c'];
+
+      function setTool(tool) {
+        activeTool = tool;
+        ['tool-pointer', 'tool-pen', 'tool-hl', 'tool-eraser', 'tool-laser'].forEach((id) => $(id).classList.remove('active'));
+        const map = { pointer: 'tool-pointer', pen: 'tool-pen', hl: 'tool-hl', eraser: 'tool-eraser', laser: 'tool-laser' };
+        $(map[tool]).classList.add('active');
+
+        document.body.classList.toggle('tool-draw', tool === 'pen' || tool === 'hl' || tool === 'eraser');
+        document.body.classList.toggle('tool-laser', tool === 'laser');
+
+        const pop = $('draw-popover');
+        if (tool === 'pen' || tool === 'hl') {
+          renderDrawPopover(tool);
+          pop.classList.add('open');
+        } else {
+          pop.classList.remove('open');
+        }
+        if (tool !== 'laser') {
+          laserTrail = [];
+          laserCvs.getContext('2d').clearRect(0, 0, laserCvs.width, laserCvs.height);
+        }
+      }
+
+      function renderDrawPopover(tool) {
+        const pc = $('pop-colors'), ps = $('pop-sizes');
+        pc.innerHTML = ''; ps.innerHTML = '';
+        const cols = tool === 'pen' ? PEN_PALETTE : HL_PALETTE;
+        const curC = tool === 'pen' ? penColor : hlColor;
+        cols.forEach((c) => {
+          const b = document.createElement('button');
+          b.className = 'swatch'; b.style.background = c;
+          if (c === curC) b.style.boxShadow = '0 0 0 2px var(--accent)';
+          b.onclick = () => { if (tool === 'pen') penColor = c; else hlColor = c; renderDrawPopover(tool); };
+          pc.appendChild(b);
+        });
+        const sizes = tool === 'pen' ? [['細', 3], ['中', 6], ['粗', 11]] : [['中', 18], ['粗', 30]];
+        const curS = tool === 'pen' ? penSize : hlSize;
+        sizes.forEach(([lbl, v]) => {
+          const b = document.createElement('button');
+          b.className = 'btn' + (curS === v ? ' active' : '');
+          b.textContent = lbl;
+          b.onclick = () => { if (tool === 'pen') penSize = v; else hlSize = v; renderDrawPopover(tool); };
+          ps.appendChild(b);
+        });
+      }
+
+      $('tool-pointer').addEventListener('click', () => setTool('pointer'));
+      $('tool-pen').addEventListener('click', () => setTool(activeTool === 'pen' ? 'pointer' : 'pen'));
+      $('tool-hl').addEventListener('click', () => setTool(activeTool === 'hl' ? 'pointer' : 'hl'));
+      $('tool-eraser').addEventListener('click', () => setTool(activeTool === 'eraser' ? 'pointer' : 'eraser'));
+      $('tool-laser').addEventListener('click', () => setTool(activeTool === 'laser' ? 'pointer' : 'laser'));
+      $('btn-clear-ink').addEventListener('click', () => {
+        penCvs.getContext('2d').clearRect(0, 0, penCvs.width, penCvs.height);
+        hlCvs.getContext('2d').clearRect(0, 0, hlCvs.width, hlCvs.height);
+        saveDrawing();
+        toast('已清除本頁筆跡');
+      });
+
+      function resizeCanvases() {
+        const r = stage.getBoundingClientRect();
+        const w = Math.max(1, Math.floor(r.width)), h = Math.max(1, Math.floor(r.height));
+        if (penCvs.width !== w || penCvs.height !== h) {
+          [penCvs, hlCvs, laserCvs].forEach((c) => { c.width = w; c.height = h; });
+          restoreDrawing();
+        }
+        updateSelectionBox();
+      }
+
+      // 嚴格鎖定 16:9 舞台尺寸（含初次量測為 0 的安全退回估算）
+      function fitStageSize() {
+        if (!stageContainer || !stage) return;
+        const cs = getComputedStyle(stageContainer);
+        let availW = stageContainer.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        let availH = stageContainer.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        if (availW <= 40 || availH <= 40) {
+          availW = Math.max(320, window.innerWidth - 40);
+          availH = Math.max(180, window.innerHeight - 160);
+        }
+        let w = availW;
+        let h = w * 9 / 16;
+        if (h > availH) {
+          h = availH;
+          w = h * 16 / 9;
+        }
+        w = Math.max(240, Math.floor(w));
+        h = Math.max(135, Math.floor(h));
+        stage.style.width = w + 'px';
+        stage.style.height = h + 'px';
+        stage.style.setProperty('--stage-scale', (w / 1120).toFixed(4));
+        resizeCanvases();
+      }
+
+      const ptOf = (e, c) => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+
+      penCvs.addEventListener('pointerdown', (e) => {
+        if (activeTool !== 'pen' && activeTool !== 'hl' && activeTool !== 'eraser') return;
+        drawingNow = true;
+        penCvs.setPointerCapture(e.pointerId);
+        lastPt = ptOf(e, penCvs);
+      });
+      penCvs.addEventListener('pointermove', (e) => {
+        if (!drawingNow || !lastPt) return;
+        const pt = ptOf(e, penCvs);
+        if (activeTool === 'eraser') {
+          [penCvs, hlCvs].forEach((c) => {
+            const ctx = c.getContext('2d');
+            ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.lineCap = 'round'; ctx.lineWidth = eraserSize;
+            ctx.beginPath(); ctx.moveTo(lastPt.x, lastPt.y); ctx.lineTo(pt.x, pt.y); ctx.stroke(); ctx.restore();
+          });
+        } else {
+          const c = activeTool === 'hl' ? hlCvs : penCvs;
+          const ctx = c.getContext('2d');
+          ctx.save(); ctx.strokeStyle = activeTool === 'hl' ? hlColor : penColor;
+          ctx.lineWidth = activeTool === 'hl' ? hlSize : penSize; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath(); ctx.moveTo(lastPt.x, lastPt.y); ctx.lineTo(pt.x, pt.y); ctx.stroke(); ctx.restore();
+        }
+        lastPt = pt;
+      });
+      penCvs.addEventListener('pointerup', () => { if (!drawingNow) return; drawingNow = false; lastPt = null; saveDrawing(); });
+
+      laserCvs.addEventListener('pointerdown', (e) => e.preventDefault());
+      laserCvs.addEventListener('pointermove', (e) => {
+        if (activeTool !== 'laser') return;
+        e.preventDefault();
+        const pt = ptOf(e, laserCvs);
+        laserTrail.push({ x: pt.x, y: pt.y, t: performance.now() });
+        if (!laserRaf) laserRaf = requestAnimationFrame(drawLaser);
+      });
+
+      function drawLaser(now) {
+        const ctx = laserCvs.getContext('2d');
+        ctx.clearRect(0, 0, laserCvs.width, laserCvs.height);
+        laserTrail = laserTrail.filter((p) => now - p.t < 1000);
+        for (let i = 1; i < laserTrail.length; i++) {
+          const p0 = laserTrail[i - 1], p1 = laserTrail[i];
+          const a = Math.max(0, 1 - (now - p1.t) / 1000);
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = `rgba(239, 68, 68, ${a.toFixed(2)})`;
+          ctx.lineWidth = 3 + a * 5; ctx.lineCap = 'round'; ctx.stroke();
+        }
+        if (laserTrail.length) {
+          const h = laserTrail[laserTrail.length - 1];
+          ctx.beginPath(); ctx.arc(h.x, h.y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 14;
+          ctx.fill(); ctx.shadowBlur = 0;
+          laserRaf = requestAnimationFrame(drawLaser);
+        } else { laserRaf = null; }
+      }
+
+      /* =========================================================
+         11. 鍵盤快捷鍵與 Modal 控制
+         ========================================================= */
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && eyeState) { e.preventDefault(); stopFallbackEyedropper(); toast('已取消取色'); return; }
+        if (e.key === 'Alt' && isEdit) { altDown = true; updatePassThrough(); }
+        if (modalBg.classList.contains('open')) { if (e.key === 'Escape') closeModal(); return; }
+
+        const act = document.activeElement;
+        const typing = act && (act.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(act.tagName));
+
+        if ((e.ctrlKey || e.metaKey) && isEdit && !typing) {
+          if (e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); return; }
+          if (e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); return; }
+        }
+        if (typing) return;
+
+        if (isEdit && selFloatId && !editTextId && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+          const it = (curSlide().floatingImages || []).find((x) => x.id === selFloatId);
+          if (it) {
+            e.preventDefault();
+            pushHistory();
+            const step = e.shiftKey ? 1 : 0.2;
+            if (e.key === 'ArrowLeft') it.x = Math.max(-10, Math.min(95, Number((it.x - step).toFixed(2))));
+            else if (e.key === 'ArrowRight') it.x = Math.max(-10, Math.min(95, Number((it.x + step).toFixed(2))));
+            else if (e.key === 'ArrowUp') it.y = Math.max(-10, Math.min(95, Number((it.y - step).toFixed(2))));
+            else if (e.key === 'ArrowDown') it.y = Math.max(-10, Math.min(95, Number((it.y + step).toFixed(2))));
+            const d = stage.querySelector(`.f-item[data-fid="${it.id}"]`);
+            if (d) { d.style.left = it.x + '%'; d.style.top = it.y + '%'; }
+            updateSelectionBox();
+            return;
+          }
+        }
+
+        const k = e.key.toLowerCase();
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goSlide(curIdx + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goSlide(curIdx - 1); }
+        else if (k === 'e') promptTeacherLogin();
+        else if (k === 'g') openOverview();
+        else if (k === 'f') toggleFs();
+        else if (k === 'v') setTool('pointer');
+        else if (k === 'p') setTool(activeTool === 'pen' ? 'pointer' : 'pen');
+        else if (k === 'h') setTool(activeTool === 'hl' ? 'pointer' : 'hl');
+        else if (k === 'l') setTool(activeTool === 'laser' ? 'pointer' : 'laser');
+      });
+      window.addEventListener('keyup', (e) => { if (e.key === 'Alt') { altDown = false; updatePassThrough(); } });
+
+      function openModal(title, content, btns = [], wide = false) {
+        $('modal-title').textContent = title;
+        modalBox.classList.toggle('wide', wide);
+        const mb = $('modal-body'); mb.innerHTML = '';
+        if (typeof content === 'string') { const p = document.createElement('p'); p.textContent = content; mb.appendChild(p); }
+        else mb.appendChild(content);
+        const mf = $('modal-foot'); mf.innerHTML = '';
+        btns.forEach((b) => {
+          const el = document.createElement('button');
+          el.className = 'btn ' + (b.cls || ''); el.textContent = b.label; el.onclick = b.fn;
+          mf.appendChild(el);
+        });
+        modalBg.classList.add('open');
+      }
+      function closeModal() { modalBg.classList.remove('open'); }
+      $('modal-x').addEventListener('click', closeModal);
+      modalBg.addEventListener('click', (e) => { if (e.target === modalBg) closeModal(); });
+
+      /* =========================================================
+         12. 啟動初始化 initApp()
+         ========================================================= */
+      function initApp() {
+        const tag = $('saved-state');
+        const raw = tag ? tag.textContent.trim() : '';
+        if (raw && raw !== 'null') {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.slides) && parsed.slides.length > 0) {
+              appState = Object.assign(createDefaultState(), parsed);
+              if (!appState.drawings) appState.drawings = {};
+              if (!appState.quizSettings) appState.quizSettings = { show: true, label: '📝 隨堂測驗', url: '' };
+            }
+          } catch (err) {
+            console.error('saved-state 解析失敗：', err);
+            toast('⚠️ 離線儲存資料解析失敗，已改載入預設簡報', 3500);
+          }
+        }
+        applyTheme(appState.theme);
+        setEditMode(false, true);
+        syncHistoryBtns();
+        renderSlide();
+        fitStageSize();
+        requestAnimationFrame(fitStageSize);
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => fitStageSize());
+          ro.observe(stageContainer);
+        }
+        window.addEventListener('resize', fitStageSize);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+
+</body></html>
